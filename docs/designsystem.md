@@ -72,6 +72,7 @@ Menyer, knappar och kolumnrubriker har versaler med spärrningen `0.025rem`, som
 | Sökfält med Sök-knapp och mörk knapp till höger | `sh-list-query`, "Vad betyder begreppen?" | `.query`, `.btn--dark` |
 | Träfflista: blått rubrikband och rader på 55 px med kolumnlinjer | `sh-course-list`, `sh-course-list-item` | `.list`, `.list__head`, `.row` |
 | Mörk faktaruta med vit Bodoni-rubrik och gul knapp | `sh-course-widget` | `.factbox` |
+| Förmåner: fyra kolumner under en gul linje, med kolumnlinjer som i träfflistan | – | `.perks`, `.perk` |
 | Knappar: gul, gul med kant, blå, mörk | `sh-button--yellow/--black` m.fl. | `.btn`, `.btn--*` |
 
 Tre saker finns i katalogen men inte på sh.se:

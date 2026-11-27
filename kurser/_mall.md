@@ -17,6 +17,7 @@ omfattning:
 niva: Grundnivå
 sprak: Svenska
 pris: Enligt offert
+natverk: Kursens fokus i nätverket, t.ex. AI i kommunikation  # visas under "Det här ingår"
 nyckelord: [extra sökord som inte står i texten]
 ---
 

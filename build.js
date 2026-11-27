@@ -44,6 +44,7 @@ const layout = ({ title, desc, body, depth = 0, current = 'kurser', crumbs = [] 
   const base = depth ? '../'.repeat(depth) : './';
   const nav = [
     ['kurser', 'Kurser', base],
+    ['ingar', 'Det här ingår', `${base}#ingar`],
     ['om', 'Så fungerar det', `${base}#om`],
     ['kontakt', 'Kontakt', `mailto:${site.kontakt}`],
   ];
@@ -158,6 +159,14 @@ ${courses.map(row).join('\n')}
     <p class="empty">Kurserna publiceras inom kort. Vi tar fram utbildningar inom AI, podd, tjänstedesign och framsyn. Vill du veta mer redan nu? <a href="mailto:${esc(site.kontakt)}">Hör av dig</a>.</p>
   </section>`}
 
+  ${(site.ingar || []).length ? `<section class="perks" id="ingar" aria-labelledby="ingar-rubrik">
+    <h2 id="ingar-rubrik">Det här ingår</h2>
+    ${site.ingar_intro ? `<p class="perks__intro">${esc(site.ingar_intro)}</p>` : ''}
+    <ul class="perks__grid">
+      ${site.ingar.map((f) => `<li class="perk"><h3>${esc(f.rubrik)}</h3><p>${esc(f.text)}</p></li>`).join('\n      ')}
+    </ul>
+  </section>` : ''}
+
   <section class="about" id="om">
     <h2>Så fungerar uppdragsutbildning</h2>
     ${marked.parse(site.om || '')}
@@ -206,6 +215,7 @@ const coursePage = (c) => layout({
       ${fact('Målgrupp', tags(c.malgrupper))}
       ${fact('Ämnen', tags(c.amnen))}
       ${fact('Pris', esc(c.pris))}
+      ${(site.ingar || []).length ? fact('Det här ingår', `<ul class="factbox__list">${site.ingar.map((f) => `<li>${esc(f.rubrik)}</li>`).join('')}</ul>${c.natverk ? `<span class="note-inline">Ert fokus i nätverket: ${esc(c.natverk)}</span>` : ''}<br><a class="factbox__link" href="../../#ingar">Läs mer om förmånerna</a>`) : ''}
     </dl>
     <a class="btn btn--yellow btn--block" href="mailto:${esc(site.kontakt)}?subject=${encodeURIComponent('Intresse: ' + c.titel)}">Gör en intresseanmälan</a>
     <p class="note">Uppdragsutbildning beställs av en organisation. Vi anpassar gärna upplägget efter er.</p>

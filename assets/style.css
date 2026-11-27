@@ -138,6 +138,17 @@ h1, h2, h3 { text-wrap: balance; }
 .empty { padding: var(--space-5) var(--row-pad-x); background: var(--surface-alt); border-bottom: 1px solid var(--line); }
 
 /* ---------- Om uppdragsutbildning (frågor och svar som på sh.se) ---------- */
+.perks { padding-block: var(--space-6) 0; }
+.perks h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-xl); margin: 0 0 var(--space-3); }
+.perks__intro { max-width: 760px; font-size: var(--fs-lg); margin: 0 0 var(--space-4); }
+.perks__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-top: 3px solid var(--accent); }
+.perk { padding: var(--space-4); border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); }
+.perk h3 { font-size: var(--fs-md); font-weight: 700; margin: 0 0 var(--space-2); }
+.perk p { margin: 0; color: var(--text); line-height: 1.55; }
+.factbox__list { margin: 2px 0 6px; padding-left: 1.1em; }
+.factbox .note-inline { color: var(--inverse-muted); font-size: var(--fs-sm); }
+.factbox__link { color: var(--inverse-accent); font-size: var(--fs-sm); }
+@media (max-width: 767px) { .perk { padding-inline: 0; border-left: 0; } }
 .about { max-width: 760px; padding-block: var(--space-6) 0; }
 .about h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-xl); margin: 0 0 var(--space-3); }
 .about ul { padding-left: 1.1em; }

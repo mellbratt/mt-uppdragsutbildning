@@ -8,6 +8,30 @@ beskrivning: >-
   idéburna organisationer och företag.
 kontakt: kontakt@example.se   # TODO: byt till riktig adress
 sidfot: Katalogen är under uppbyggnad och kurserna är utkast. Innehåll, omfattning och pris kan ändras.
+# "Det här ingår" – förmåner för den som köper en uppdragsutbildning.
+# Förmånerna gäller i ett år efter kursen och ingår i priset (full kostnadstäckning).
+ingar_intro: >-
+  När er organisation köper en uppdragsutbildning får deltagarna mer än kursdagarna. Under ett år
+  efter kursen ingår de här förmånerna i priset.
+ingar:
+  - rubrik: Ett nätverk på hela högskolan
+    text: >-
+      Deltagarna blir medlemmar i ett nätverk för alla som gått uppdragsutbildning på Södertörns
+      högskola. Inom nätverket finns grupper med olika fokus, beroende på kurs. Ni träffar
+      yrkesverksamma från andra myndigheter, kommuner, organisationer och företag, och vi ordnar
+      nätverksträffar ett par gånger per år.
+  - rubrik: Ny forskning löpande
+    text: >-
+      Ni får ett nyhetsbrev med aktuell forskning, skrivet för yrkesverksamma, och inbjudningar till
+      lunchseminarier, disputationer och rapportsläpp. Forskarna berättar själva om nya resultat.
+  - rubrik: Uppföljning efter kursen
+    text: >-
+      Ett halvår efter kursen träffas gruppen igen för att följa upp hur det gått att använda det ni
+      lärt er. Kursmaterialet uppdateras under ett år, vilket är extra viktigt inom AI.
+  - rubrik: Samverkan åt båda hållen
+    text: >-
+      Er organisation kan föreslå uppdrag till studentprojekt och examensarbeten, delta i
+      forskningsprojekt och testbäddar eller gästföreläsa för våra studenter.
 om: |
   **Uppdragsutbildning** är utbildning som en arbetsgivare eller organisation köper till sina
   medarbetare. Ni kan välja en färdig kurs här eller låta oss anpassa innehåll, längd och
