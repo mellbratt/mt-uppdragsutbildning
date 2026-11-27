@@ -1,0 +1,327 @@
+#!/usr/bin/env node
+// Bygger kurskatalogen: läser kurser/*.md (YAML-frontmatter + Markdown) och skriver en statisk sajt till dist/.
+// Kör: npm run build   (förhandsgranska: npm run serve)
+
+const fs = require('fs');
+const path = require('path');
+const yaml = require('js-yaml');
+const { marked } = require('marked');
+
+const ROOT = __dirname;
+const SRC = path.join(ROOT, 'kurser');
+const OUT = path.join(ROOT, 'dist');
+const site = yaml.load(fs.readFileSync(path.join(ROOT, 'site.yml'), 'utf8'));
+
+const FONTS = [
+  ['@fontsource/roboto', ['roboto-latin-400-normal', 'roboto-latin-400-italic', 'roboto-latin-700-normal', 'roboto-latin-900-normal']],
+  ['@fontsource/bodoni-moda', ['bodoni-moda-latin-400-normal', 'bodoni-moda-latin-400-italic', 'bodoni-moda-latin-500-normal']],
+];
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slugify = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const hp = (c) => (c.omfattning && c.omfattning.hp ? `${String(c.omfattning.hp).replace('.', ',')} hp` : 'Utan hp');
+const statusLabel = { utkast: 'Under utveckling', planerad: 'Planerad', oppen: 'Öppen för intresse' };
+const chevron = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+
+function parse(file) {
+  const raw = fs.readFileSync(file, 'utf8');
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) throw new Error(`Saknar frontmatter: ${file}`);
+  const meta = yaml.load(m[1]);
+  const html = marked.parse(m[2]);
+  return { ...meta, slug: meta.slug || slugify(meta.titel), html, text: plain(html) };
+}
+
+const courses = fs.readdirSync(SRC)
+  .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
+  .map((f) => parse(path.join(SRC, f)))
+  .filter((c) => c.status !== 'dold')
+  .sort((a, b) => a.titel.localeCompare(b.titel, 'sv'));
+
+// ---------- Gemensam ram ----------
+const layout = ({ title, desc, body, depth = 0, current = 'kurser', crumbs = [] }) => {
+  const base = depth ? '../'.repeat(depth) : './';
+  const nav = [
+    ['kurser', 'Kurser', base],
+    ['om', 'Så fungerar det', `${base}#om`],
+    ['kontakt', 'Kontakt', `mailto:${site.kontakt}`],
+  ];
+  return `<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="preload" href="${base}assets/fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${base}assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${base}assets/tokens.css">
+<link rel="stylesheet" href="${base}assets/style.css">
+</head>
+<body>
+<a class="visually-hidden" href="#main">Gå till innehåll</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="${base}">
+      <span class="brand-name">${esc(site.titel)}</span>
+      <span class="brand-sub">${esc(site.avsandare)}</span>
+    </a>
+    <div class="header-nav">
+      <nav class="utility" aria-label="Genvägar">
+        <a href="https://www.sh.se">Södertörns högskola</a>
+        <a href="https://www.sh.se/om-oss/samverkan/samverka-for-fortbildning-och-kompetensutveckling">Uppdragsutbildning på SH</a>
+      </nav>
+      <nav class="mainnav" aria-label="Huvudmeny">
+        ${nav.map(([k, label, href]) => `<a href="${href}"${k === current ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
+      </nav>
+    </div>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Du är här">
+  <ol class="wrap">
+    <li><a href="${base}">Kurskatalog</a></li>
+    ${crumbs.map((c) => `<li><span aria-current="page">${esc(c)}</span></li>`).join('')}
+  </ol>
+</nav>
+<main id="main">
+${body}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h2>${esc(site.titel)}</h2>
+      <p>${esc(site.sidfot)}</p>
+    </div>
+    <div>
+      <p>Frågor om kurserna eller en offert:</p>
+      <p><a href="mailto:${esc(site.kontakt)}">${esc(site.kontakt)}</a></p>
+      <p><a href="${base}designsystem/">Designsystem</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>`;
+};
+
+// ---------- Startsida: sök och träfflista ----------
+const row = (c) => `
+<li class="row" data-slug="${esc(c.slug)}">
+  <div class="row__name">
+    <a href="kurser/${esc(c.slug)}/">${esc(c.titel)}</a>
+    ${c.undertitel ? `<span class="row__sub">${esc(c.undertitel)}</span>` : ''}
+  </div>
+  <div class="row__cell"><span class="row__label">Omfattning</span>${esc(hp(c))}${c.omfattning && c.omfattning.upplagg ? `<small>${esc(c.omfattning.upplagg)}</small>` : ''}</div>
+  <div class="row__cell"><span class="row__label">Format</span>${esc(c.format || '–')}</div>
+  <div class="row__cell"><span class="row__label">Status</span><span><span class="status">${esc(statusLabel[c.status] || c.status)}</span></span></div>
+</li>`;
+
+const index = layout({
+  title: site.titel,
+  desc: site.beskrivning,
+  body: `
+<section class="band" aria-labelledby="rubrik">
+  <div class="wrap">
+    <div>
+      <h1 id="rubrik">${esc(site.rubrik)}</h1>
+      <p class="lead">${esc(site.beskrivning)}</p>
+    </div>
+    ${courses.length ? `<div id="filters" class="filterbar" role="group" aria-label="Filtrera kurser"></div>
+    <div class="query-row">
+      <form class="query" id="query" role="search">
+        <label for="q">Sök bland våra uppdragsutbildningar</label>
+        <div class="query__field">
+          <input id="q" name="q" type="search" placeholder="Hej, vad letar du efter?" autocomplete="off">
+          <button class="btn btn--yellow-border" type="submit">Sök</button>
+        </div>
+      </form>
+      <a class="btn btn--dark btn--sm" href="#om">Så fungerar uppdragsutbildning</a>
+    </div>` : ''}
+  </div>
+</section>
+
+<div class="wrap">
+  ${courses.length ? `<div class="result-bar">
+    <p id="count" class="count" aria-live="polite">${courses.length} kurser</p>
+    <div id="active" class="ds-stack"></div>
+  </div>
+  <section class="list" id="results" aria-labelledby="list-heading">
+    <div class="list__head" aria-hidden="true">
+      <span id="list-heading">Uppdragsutbildningar</span><span>Omfattning</span><span>Format</span><span>Status</span>
+    </div>
+    <ul class="rows">
+${courses.map(row).join('\n')}
+    </ul>
+    <p id="empty" class="empty" hidden>Inga kurser matchar din sökning. Ta bort ett filter, eller <a href="mailto:${esc(site.kontakt)}">hör av dig</a> så tar vi fram en utbildning som passar er.</p>
+  </section>` : `<section class="list" style="margin-top:var(--space-5)">
+    <div class="list__head"><span>Uppdragsutbildningar</span></div>
+    <p class="empty">Kurserna publiceras inom kort. Vi tar fram utbildningar inom AI, podd, tjänstedesign och framsyn. Vill du veta mer redan nu? <a href="mailto:${esc(site.kontakt)}">Hör av dig</a>.</p>
+  </section>`}
+
+  <section class="about" id="om">
+    <h2>Så fungerar uppdragsutbildning</h2>
+    ${marked.parse(site.om || '')}
+  </section>
+</div>
+
+<script id="data" type="application/json">${JSON.stringify(courses.map((c) => ({
+    slug: c.slug, amnen: c.amnen || [], malgrupper: c.malgrupper || [], format: c.format ? [c.format] : [],
+    hp: [c.omfattning && c.omfattning.hp ? 'Med högskolepoäng' : 'Utan högskolepoäng'],
+    text: [c.titel, c.undertitel, c.sammanfattning, (c.amnen || []).join(' '), (c.nyckelord || []).join(' '), c.text].join(' ').toLowerCase(),
+  }))).replace(/</g, '\\u003c')}</script>
+${courses.length ? '<script src="assets/app.js"></script>' : ''}`,
+});
+
+// ---------- Kurssida ----------
+const fact = (k, v) => (v ? `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>` : '');
+const tags = (list) => `<span class="taglist">${(list || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</span>`;
+const coursePage = (c) => layout({
+  title: `${c.titel} – ${site.titel}`,
+  desc: c.sammanfattning,
+  depth: 2,
+  crumbs: [c.titel],
+  body: `
+<section class="band course-band">
+  <div class="wrap">
+    <div>
+      <span class="status">${esc(statusLabel[c.status] || c.status)}</span>
+      <h1>${esc(c.titel)}</h1>
+      ${c.undertitel ? `<p class="undertitel">${esc(c.undertitel)}</p>` : ''}
+    </div>
+  </div>
+</section>
+<div class="wrap course-grid">
+  <article class="prose">
+    <p class="lead">${esc(c.sammanfattning)}</p>
+    ${c.html}
+  </article>
+  <aside class="factbox" aria-labelledby="fakta">
+    <h2 id="fakta">Snabbfakta</h2>
+    <dl>
+      ${fact('Omfattning', esc(hp(c)) + (c.omfattning && c.omfattning.upplagg ? ` · ${esc(c.omfattning.upplagg)}` : ''))}
+      ${fact('Studietid', c.omfattning && c.omfattning.timmar ? `ca ${esc(c.omfattning.timmar)} timmar` : '')}
+      ${fact('Format', esc(c.format))}
+      ${fact('Nivå', esc(c.niva))}
+      ${fact('Språk', esc(c.sprak))}
+      ${fact('Målgrupp', tags(c.malgrupper))}
+      ${fact('Ämnen', tags(c.amnen))}
+      ${fact('Pris', esc(c.pris))}
+    </dl>
+    <a class="btn btn--yellow btn--block" href="mailto:${esc(site.kontakt)}?subject=${encodeURIComponent('Intresse: ' + c.titel)}">Gör en intresseanmälan</a>
+    <p class="note">Uppdragsutbildning beställs av en organisation. Vi anpassar gärna upplägget efter er.</p>
+  </aside>
+</div>`,
+});
+
+// ---------- Designsystem ----------
+const EXEMPEL = [{ slug: 'exempel', titel: 'Exempelkurs', undertitel: 'Undertitel som förklarar kursen', status: 'utkast', format: 'Distans', omfattning: { hp: 3, upplagg: '5 webbinarier' } }];
+const swatch = (name, token, hex, note) => `
+<div class="swatch"><div class="swatch__chip" style="background:var(${token})"></div>
+<div class="swatch__meta"><strong>${name}</strong><br><code>${token}</code><br><code>${hex}</code>${note ? `<br>${note}` : ''}</div></div>`;
+const dsPage = layout({
+  title: `Designsystem – ${site.titel}`,
+  desc: 'Färger, typografi och komponenter för kurskatalogen, baserade på sh.se.',
+  depth: 1,
+  current: '',
+  crumbs: ['Designsystem'],
+  body: `
+<section class="band"><div class="wrap"><div>
+  <h1>Designsystem</h1>
+  <p class="lead">Färger, typografi och komponenter för kurskatalogen. Systemet bygger på Södertörns högskolas webbplats. Tokens finns i <code>assets/tokens.css</code> och dokumentationen i <code>docs/designsystem.md</code>.</p>
+</div></div></section>
+<div class="wrap ds">
+  <section>
+    <h2>Färger</h2>
+    <p class="muted">Värdena kommer från sh.se:s stilmall. Komponenterna använder bara de semantiska tokens, så att mörkt läge fungerar.</p>
+    <div class="swatches">
+      ${swatch('Sun yellow', '--sh-sun-yellow', '#ffd618', 'Huvudaccent, knappar, band')}
+      ${swatch('Kournikova', '--sh-kournikova', '#ffe468', 'Filterrutor i bandet')}
+      ${swatch('Ljus gul', '--sh-yellow-pale', '#fff5c5', 'Status, hover på rad')}
+      ${swatch('Cloudy blue', '--sh-cloudy-blue', '#c5e1de', 'Listrubrik, sekundärknapp')}
+      ${swatch('Light blue grey', '--sh-light-blue-grey', '#added8', 'Reserv')}
+      ${swatch('Dark blue grey', '--sh-dark-blue-grey', '#546b7e', 'Dämpad text (5,5:1)')}
+      ${swatch('Black', '--sh-black', '#2c2f34', 'Text, faktaruta, sidfot')}
+      ${swatch('Hot cinnamon', '--sh-hot-cinnamon', '#e75918', 'Sparsamt, inte för brödtext')}
+      ${swatch('Focus', '--sh-focus', '#257cc3', 'Fokusram')}
+    </div>
+  </section>
+  <section class="ds-type">
+    <h2>Typografi</h2>
+    <p class="muted">Rubriker sätts i Bodoni Moda, ett fritt alternativ till SH:s Bodoni. Brödtext och gränssnitt sätts i Roboto. Båda typsnitten ligger på egen server.</p>
+    <p class="display" style="font-size:var(--fs-3xl);line-height:1.05">Vad vill du lära dig?</p>
+    <p class="display" style="font-size:var(--fs-2xl)">Framsyn och scenarier</p>
+    <p class="display" style="font-size:var(--fs-xl)">Lärandemål</p>
+    <p style="font-size:var(--fs-lg)">Ingress, 18 px. Kort sammanfattning av vad kursen ger.</p>
+    <p>Brödtext, 16 px Roboto. Organisationer behöver kunna hantera snabba förändringar.</p>
+    <p class="caps" style="font-size:var(--fs-sm);font-weight:900">Huvudmeny · versaler 13 px</p>
+  </section>
+  <section>
+    <h2>Knappar</h2>
+    <p class="muted">Knapparna är kantiga och skrivs med versaler i fet stil. Standardhöjden är 55 px, som på sh.se. Text på gul bakgrund är alltid mörk, aldrig vit.</p>
+    <div class="ds-stack">
+      <a class="btn btn--yellow" href="#">Gör en intresseanmälan</a>
+      <a class="btn btn--blue" href="#">Anpassa</a>
+      <a class="btn btn--dark btn--sm" href="#">Så fungerar uppdragsutbildning</a>
+      <button class="btn btn--yellow-border" type="button" style="min-width:96px">Sök</button>
+    </div>
+  </section>
+  <section>
+    <h2>Sökband med filter</h2>
+    <p class="muted">Bandet är gult. Varje filter är en ruta med etikett och valt värde, och klick öppnar en lista med kryssrutor. Det följer sh.se:s "Alla program och kurser".</p>
+    <div class="band" style="padding:var(--space-4)">
+      <div class="filterbar">
+        <div class="filter-box"><button class="filter-box__button" type="button" aria-expanded="false"><span class="filter-box__label">Ämne</span><span class="filter-box__value">Alla ${chevron}</span></button></div>
+        <div class="filter-box filter-box--active"><button class="filter-box__button" type="button" aria-expanded="true"><span class="filter-box__label">Målgrupp</span><span class="filter-box__value">Offentlig sektor ${chevron}</span></button></div>
+        <div class="filter-box"><button class="filter-box__button" type="button" aria-expanded="false"><span class="filter-box__label">Format</span><span class="filter-box__value">Alla ${chevron}</span></button></div>
+      </div>
+      <div class="filter-box__panel ds-demo-panel" style="max-width:280px;margin-top:var(--space-2)">
+        <label><input type="checkbox" checked> Offentlig sektor</label>
+        <label><input type="checkbox"> Idéburen sektor</label>
+        <label><input type="checkbox"> Företag</label>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Träfflista</h2>
+    <p class="muted">Listan har ett blått rubrikband med kolumnnamn i versaler. Raderna är minst 55 px höga, med fetstilt och understruket kursnamn och kolumner avdelade med linjer. På mobil staplas kolumnerna och får egna etiketter.</p>
+    <div class="list">
+      <div class="list__head"><span>Uppdragsutbildningar</span><span>Omfattning</span><span>Format</span><span>Status</span></div>
+      <ul class="rows">${(courses.length ? courses.slice(0, 2) : EXEMPEL).map(row).join('').replace(/href="kurser\//g, 'href="../kurser/')}</ul>
+    </div>
+  </section>
+  <section>
+    <h2>Faktaruta och etiketter</h2>
+    <p class="muted">Faktarutan är mörk med vit Bodoni-rubrik och gul knapp, som kursrutan på sh.se. Etiketterna är små och ljusblå. Statusen visas på ljus gul bakgrund.</p>
+    <div class="ds-stack" style="align-items:flex-start">
+      <aside class="factbox" style="position:static;max-width:340px">
+        <h2>Snabbfakta</h2>
+        <dl><div><dt>Omfattning</dt><dd>3 hp · 4 heldagar</dd></div><div><dt>Målgrupp</dt><dd>${tags(['Offentlig sektor', 'Företag'])}</dd></div></dl>
+        <a class="btn btn--yellow btn--block" href="#">Gör en intresseanmälan</a>
+      </aside>
+      <div class="ds-stack">${tags(['AI', 'Kommunikation', 'Framsyn'])}<span class="status">Under utveckling</span><button class="active-chip" type="button">Distans <span aria-hidden="true">×</span></button></div>
+    </div>
+  </section>
+</div>`,
+});
+
+// ---------- Skriv ut ----------
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(path.join(OUT, 'assets', 'fonts'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'index.html'), index);
+for (const c of courses) {
+  const dir = path.join(OUT, 'kurser', c.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), coursePage(c));
+}
+fs.mkdirSync(path.join(OUT, 'designsystem'));
+fs.writeFileSync(path.join(OUT, 'designsystem', 'index.html'), dsPage);
+for (const f of fs.readdirSync(path.join(ROOT, 'assets'))) {
+  if (fs.statSync(path.join(ROOT, 'assets', f)).isFile()) fs.copyFileSync(path.join(ROOT, 'assets', f), path.join(OUT, 'assets', f));
+}
+for (const [pkg, files] of FONTS) {
+  for (const f of files) fs.copyFileSync(path.join(ROOT, 'node_modules', pkg, 'files', `${f}.woff2`), path.join(OUT, 'assets', 'fonts', `${f}.woff2`));
+}
+fs.writeFileSync(path.join(OUT, 'kurser.json'), JSON.stringify(courses.map(({ html, text, ...c }) => c), null, 2));
+if (fs.existsSync(path.join(ROOT, 'CNAME'))) fs.copyFileSync(path.join(ROOT, 'CNAME'), path.join(OUT, 'CNAME'));
+fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+console.log(`Byggde ${courses.length} kurser + designsystem → dist/`);

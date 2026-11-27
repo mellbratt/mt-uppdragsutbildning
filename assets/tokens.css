@@ -1,0 +1,123 @@
+/* =====================================================================
+   Designsystem – tokens
+   Färgerna är hämtade ur sh.se:s stilmall (main.css, november 2026).
+   Se docs/designsystem.md för hur de används.
+   ===================================================================== */
+
+/* Typsnitt ligger på egen server (inga anrop till Google). */
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/roboto-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Roboto"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/roboto-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/roboto-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/roboto-latin-900-normal.woff2) format("woff2"); }
+@font-face { font-family: "Bodoni Moda"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/bodoni-moda-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Bodoni Moda"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/bodoni-moda-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Bodoni Moda"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/bodoni-moda-latin-500-normal.woff2) format("woff2"); }
+
+:root {
+  /* --- SH-paletten (namn och värden från sh.se) ------------------- */
+  --sh-black: #2c2f34;             /* --sh-color-black */
+  --sh-sun-yellow: #ffd618;        /* --sh-color-sun-yellow, profilens huvudaccent */
+  --sh-kournikova: #ffe468;        /* --sh-color-kournikova */
+  --sh-yellow-hover: #ffe25d;      /* hover på gula knappar */
+  --sh-yellow-pale: #fff5c5;       /* ljus gul yta */
+  --sh-cloudy-blue: #c5e1de;       /* --sh-color-cloudy-blue, rubrikband i listor, sekundärknapp */
+  --sh-light-blue-grey: #added8;   /* --sh-color-light-blue-grey */
+  --sh-dark-blue-grey: #546b7e;    /* --sh-color-dark-blue-grey */
+  --sh-hot-cinnamon: #e75918;      /* --sh-color-hot-cinnamon, används sparsamt */
+  --sh-focus: #257cc3;             /* --sh-color-focus */
+  --sh-white: #ffffff;
+  --sh-offwhite: #fafaf8;
+
+  /* --- Semantiska tokens (komponenterna använder bara dessa) ------ */
+  --bg: var(--sh-white);
+  --surface: var(--sh-white);
+  --surface-alt: var(--sh-offwhite);
+  --text: var(--sh-black);
+  --muted: var(--sh-dark-blue-grey);
+  --line: rgba(44, 47, 52, .2);    /* #2c2f3433 som på sh.se */
+  --line-strong: rgba(44, 47, 52, .45);
+
+  --band: var(--sh-sun-yellow);    /* det gula sök-/rubrikbandet */
+  --band-ink: var(--sh-black);
+  --band-box: var(--sh-kournikova);
+  --band-line: rgba(44, 47, 52, .18);
+
+  --list-head: var(--sh-cloudy-blue);
+  --list-head-ink: var(--sh-black);
+  --row-hover: var(--sh-yellow-pale);
+
+  --accent: var(--sh-sun-yellow);
+  --accent-hover: var(--sh-yellow-hover);
+  --on-accent: var(--sh-black);
+  --secondary: var(--sh-cloudy-blue);
+  --on-secondary: var(--sh-black);
+
+  --inverse-bg: var(--sh-black);   /* mörk faktaruta och sidfot */
+  --inverse-text: var(--sh-white);
+  --inverse-muted: #c9d2da;
+  --inverse-line: rgba(255, 255, 255, .18);
+  --inverse-accent: var(--sh-sun-yellow);
+  --btn-dark: var(--sh-black);         /* mörk knapp (sh-button--black) */
+  --btn-dark-hover: #414448;
+  --on-btn-dark: var(--sh-white);
+
+  --status-bg: var(--sh-yellow-pale);
+  --status-ink: var(--sh-black);
+  --focus: var(--sh-focus);
+
+  /* --- Typografi -------------------------------------------------- */
+  --font-display: "Bodoni Moda", "Bodoni 72", Didot, "Libre Bodoni", Georgia, serif;
+  --font-body: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  --fs-xs: .6875rem;   /* 11px  kolumnrubriker, versaler */
+  --fs-sm: .8125rem;   /* 13px  meny, etiketter */
+  --fs-base: .9375rem; /* 15px  listrader, knappar (som sh.se) */
+  --fs-md: 1rem;       /* 16px  brödtext */
+  --fs-lg: 1.125rem;   /* 18px  ingress */
+  --fs-xl: 1.625rem;   /* 26px  h2 */
+  --fs-2xl: 2.25rem;   /* 36px  h1 på kurssida (som sh.se) */
+  --fs-3xl: clamp(2.25rem, 5vw, 3.25rem); /* startsidans frågerubrik */
+
+  --tracking-caps: .025rem;        /* sh.se:s spärrning för versaler */
+
+  /* --- Mått ------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 15px;     /* sh.se:s grundgutter */
+  --space-4: 25px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --row-pad-x: 37px;   /* listradernas vänsterindrag på sh.se */
+  --control-h: 55px;   /* knapp- och radhöjd på sh.se */
+  --control-h-sm: 44px;
+  --radius: 0;         /* sh.se är kantigt */
+  --radius-sm: 2px;
+  --wrap: 1410px;      /* sh.se:s maxbredd */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1d20; --surface: #24272b; --surface-alt: #202326;
+    --text: #f2f1ec; --muted: #a9b9c6; --line: rgba(255,255,255,.14); --line-strong: rgba(255,255,255,.35);
+    --band: #2c2f34; --band-ink: #f2f1ec; --band-box: #363a40; --band-line: rgba(255,255,255,.12);
+    --list-head: #2f4447; --list-head-ink: #e6f2f0; --row-hover: #2b2e33;
+    --secondary: #2f4447; --on-secondary: #e6f2f0;
+    --inverse-bg: #111214; --inverse-line: rgba(255,255,255,.14);
+    --status-bg: #3d3714; --status-ink: #ffe468;
+    --focus: #6fb2ec;
+    --btn-dark: #f2f1ec; --btn-dark-hover: #ffffff; --on-btn-dark: #2c2f34;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1b1d20; --surface: #24272b; --surface-alt: #202326;
+  --text: #f2f1ec; --muted: #a9b9c6; --line: rgba(255,255,255,.14); --line-strong: rgba(255,255,255,.35);
+  --band: #2c2f34; --band-ink: #f2f1ec; --band-box: #363a40; --band-line: rgba(255,255,255,.12);
+  --list-head: #2f4447; --list-head-ink: #e6f2f0; --row-hover: #2b2e33;
+  --secondary: #2f4447; --on-secondary: #e6f2f0;
+  --inverse-bg: #111214; --inverse-line: rgba(255,255,255,.14);
+  --status-bg: #3d3714; --status-ink: #ffe468;
+  --focus: #6fb2ec;
+  --btn-dark: #f2f1ec; --btn-dark-hover: #ffffff; --on-btn-dark: #2c2f34;
+  color-scheme: dark;
+}

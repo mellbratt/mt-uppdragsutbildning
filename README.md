@@ -1,0 +1,46 @@
+# Kompetens mitt i karriären – uppdragsutbildningar, Medieteknik SH
+
+Här finns kursplaner och en sökbar kurskatalog för uppdragsutbildningar som Medieteknik vid
+Södertörns högskola kan ge. Kurserna riktar sig till yrkesverksamma i offentlig sektor,
+idéburen sektor och företag.
+
+## Struktur
+
+| Sökväg | Innehåll |
+|---|---|
+| `kurser/*.md` | En kursplan per fil, med YAML-frontmatter för katalogdata och Markdown för kursplanen. |
+| `kurser/_mall.md` | Mall för nya kurser. Filer som börjar med `_` publiceras inte. |
+| `site.yml` | Sajtens rubrik, kontaktadress och texten "Så fungerar uppdragsutbildning". |
+| `research/` | Marknadsanalyser. |
+| `build.js`, `assets/` | Bygger den statiska sajten till `dist/`. |
+| `.github/workflows/pages.yml` | Bygger och publicerar till GitHub Pages. Startas manuellt tills vidare. |
+
+## Opublicerade kurser
+
+Kursfilerna (`kurser/*.md`) och det interna materialet (`research/`, `SESSIONSLOGG.md`) ligger
+**inte** i git förrän kurserna är spikade. Se `.gitignore`. Utan kursfilerna visar sajten texten
+"Kurserna publiceras inom kort". För att publicera en kurs tar du bort undantaget i
+`.gitignore` och committar filen.
+
+## Lägga till eller ändra en kurs
+
+1. Kopiera `kurser/_mall.md` till `kurser/nytt-namn.md` och fyll i.
+2. Återanvänd befintliga ämnen och målgrupper. De blir filterknappar, så stavningen måste vara exakt samma.
+3. `npm run serve` visar sajten på http://localhost:8080.
+
+`status` styr märkningen: `utkast`, `planerad`, `oppen` (öppen för intresseanmälan) eller `dold` (publiceras inte).
+
+## Publicera på GitHub Pages med egen domän
+
+1. Skapa ett repo på GitHub och pusha till `main`.
+2. Gå till *Settings → Pages → Source* och välj **GitHub Actions**.
+3. Skapa filen `CNAME` i projektroten med domänen, till exempel `kurser.dindoman.se`. Den kopieras med vid bygget.
+4. Hos din DNS-leverantör: lägg till en CNAME-post `kurser` → `<användarnamn>.github.io`.
+5. Kryssa i *Enforce HTTPS* när certifikatet är klart.
+
+## Faser
+
+- [x] **Fas 1 – Grund.** Marknadsscan, kursplansmall, fyra kursutkast och en katalogsajt med sök och filter.
+- [~] **Fas 2 – Skärpning.** Klart: marknadsanalysen sammanfattad i `research/sammanfattning.md`, den nya kursen *AI för kommunikatörer* och regeltexten om privatpersoner. Kvar: sätta prisnivåer och stämma av med SH:s uppdragsutbildningsfunktion. Frågorna finns i sammanfattningen.
+- [ ] **Fas 3 – Lansering.** Egen domän, intresseanmälan (formulär), kontaktvägar och en pilotkurs med en eller två beställare.
+- [ ] **Fas 4 – Drift.** Kursomgångar med datum, utvärderingar och flera ämnen eller lärare från andra institutioner.

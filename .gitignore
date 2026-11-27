@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+
+# Kursbeskrivningar publiceras inte förrän de är spikade.
+# Ta bort raderna för en kurs (eller hela blocket) när den ska ut.
+kurser/*.md
+!kurser/_mall.md
+
+# Internt arbetsmaterial (marknadsanalys, priser, sessionsloggar)
+research/
+SESSIONSLOGG.md
+docs/designforslag-sh.md

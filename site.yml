@@ -1,0 +1,27 @@
+# Sajtinställningar för kurskatalogen
+titel: Kompetens mitt i karriären
+avsandare: Medieteknik · Södertörns högskola
+rubrik: Vad vill du lära dig?
+beskrivning: >-
+  Uppdragsutbildningar inom podd, AI, tjänstedesign och framsyn. De är byggda på forskning och
+  praktik och passar att gå vid sidan av jobbet. Vi ger dem för myndigheter, kommuner, regioner,
+  idéburna organisationer och företag.
+kontakt: kontakt@example.se   # TODO: byt till riktig adress
+sidfot: Katalogen är under uppbyggnad och kurserna är utkast. Innehåll, omfattning och pris kan ändras.
+om: |
+  **Uppdragsutbildning** är utbildning som en arbetsgivare eller organisation köper till sina
+  medarbetare. Ni kan välja en färdig kurs här eller låta oss anpassa innehåll, längd och
+  exempel efter er verksamhet. Kurserna kan ges hos er, på campus i Flemingsberg eller digitalt.
+
+  - **Med eller utan högskolepoäng.** Ta en kortare version utan examination, eller en version med
+    examination som ger högskolepoäng.
+  - **Hela grupper eller enstaka deltagare.** En organisation kan köpa en hel kursomgång eller
+    platser i en omgång som flera organisationer delar.
+  - **Finansiering.** Kommuner och regioner kan söka stöd för kompetensutveckling hos
+    Omställningsfonden, och idéburna organisationer kan söka hos Trygghetsrådet TRS. Vi
+    hjälper gärna till med underlag.
+  - **Är du privatperson?** Enligt förordningen (2002:760) om uppdragsutbildning kan en
+    privatperson inte köpa uppdragsutbildning. Det kan inte heller en enskild firma. Din
+    arbetsgivare kan däremot köpa en plats åt dig. Om du vill läsa på egen hand kan du hålla
+    utkik efter våra avgiftsfria fristående kurser, som du söker via antagning.se. Där kan
+    omställningsstudiestöd från CSN vara aktuellt.

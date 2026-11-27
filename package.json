@@ -1,0 +1,17 @@
+{
+  "name": "kurskatalog",
+  "version": "1.0.0",
+  "description": "Kurskatalog för uppdragsutbildningar, Medieteknik, Södertörns högskola",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "node build.js && npx --yes http-server@14.1.1 dist -p 8080 -c-1"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/bodoni-moda": "^5.1.0",
+    "@fontsource/roboto": "^5.1.0",
+    "js-yaml": "^4.1.0",
+    "marked": "^12.0.2"
+  },
+  "private": true
+}
