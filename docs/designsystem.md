@@ -73,6 +73,9 @@ Menyer, knappar och kolumnrubriker har versaler med spärrningen `0.025rem`, som
 | Träfflista: blått rubrikband och rader på 55 px med kolumnlinjer | `sh-course-list`, `sh-course-list-item` | `.list`, `.list__head`, `.row` |
 | Mörk faktaruta med vit Bodoni-rubrik och gul knapp | `sh-course-widget` | `.factbox` |
 | Förmåner: fyra kolumner under en gul linje, med kolumnlinjer som i träfflistan | – | `.perks`, `.perk` |
+| Checklista med gula bockar, och kursdatum med numrerade rutor | – | `.checklist`, `.dates` |
+| Formulär: fält på 44 px, felruta överst och fel vid fältet | – | `.form`, `.field`, `.choice`, `.form__errors` |
+| Underlag till chefen, A4 som PDF | – | `assets/underlag.css` |
 | Knappar: gul, gul med kant, blå, mörk | `sh-button--yellow/--black` m.fl. | `.btn`, `.btn--*` |
 
 Tre saker finns i katalogen men inte på sh.se:

@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const yaml = require('js-yaml');
 const { marked } = require('marked');
+const { execFileSync } = require('child_process');
 
 const ROOT = __dirname;
 const SRC = path.join(ROOT, 'kurser');
@@ -21,7 +22,19 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const slugify = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const hp = (c) => (c.omfattning && c.omfattning.hp ? `${String(c.omfattning.hp).replace('.', ',')} hp` : 'Utan hp');
-const statusLabel = { utkast: 'Under utveckling', planerad: 'Planerad', oppen: 'Öppen för intresse' };
+const statusLabel = { utkast: 'Under utveckling', planerad: 'Planerad', oppen: 'Öppen för bokning' };
+const fmtDate = (d, opts = { day: 'numeric', month: 'long', year: 'numeric' }) =>
+  (d instanceof Date ? d.toLocaleDateString('sv-SE', { ...opts, timeZone: 'UTC' }) : String(d ?? ''));
+const kr = (n) => (typeof n === 'number' ? `${n.toLocaleString('sv-SE')} kr` : String(n ?? ''));
+const klockslag = (tid) => (String(tid || '').match(/\d.*$/) || [''])[0];
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// h2 → h3, h3 → h4: kursplanen hamnar under rubriken "Kursplan".
+const demote = (html) => html.replace(/<(\/?)h3/g, '<$1h4').replace(/<(\/?)h2/g, '<$1h3');
+const siteUrl = site.url || (fs.existsSync(path.join(ROOT, 'CNAME')) ? `https://${fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim()}` : '');
+
+// Chrome används för att skriva ut underlaget till chefen som PDF. Saknas Chrome blir underlaget en webbsida.
+const CHROME = [process.env.CHROME_PATH, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser']
+  .find((p) => p && fs.existsSync(p));
 const chevron = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
 function parse(file) {
@@ -55,6 +68,7 @@ const layout = ({ title, desc, body, depth = 0, current = 'kurser', crumbs = [] 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="${base}assets/fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/tokens.css">
@@ -82,7 +96,7 @@ const layout = ({ title, desc, body, depth = 0, current = 'kurser', crumbs = [] 
 <nav class="crumbs" aria-label="Du är här">
   <ol class="wrap">
     <li><a href="${base}">Kurskatalog</a></li>
-    ${crumbs.map((c) => `<li><span aria-current="page">${esc(c)}</span></li>`).join('')}
+    ${crumbs.map((c) => (Array.isArray(c) ? `<li><a href="${c[1]}">${esc(c[0])}</a></li>` : `<li><span aria-current="page">${esc(c)}</span></li>`)).join('')}
   </ol>
 </nav>
 <main id="main">
@@ -95,9 +109,8 @@ ${body}
       <p>${esc(site.sidfot)}</p>
     </div>
     <div>
-      <p>Frågor om kurserna eller en offert:</p>
+      <p>Frågor om kurserna och bokning:</p>
       <p><a href="mailto:${esc(site.kontakt)}">${esc(site.kontakt)}</a></p>
-      <p><a href="${base}designsystem/">Designsystem</a></p>
     </div>
   </div>
 </footer>
@@ -114,7 +127,7 @@ const row = (c) => `
   </div>
   <div class="row__cell"><span class="row__label">Omfattning</span>${esc(hp(c))}${c.omfattning && c.omfattning.upplagg ? `<small>${esc(c.omfattning.upplagg)}</small>` : ''}</div>
   <div class="row__cell"><span class="row__label">Format</span>${esc(c.format || '–')}</div>
-  <div class="row__cell"><span class="row__label">Status</span><span><span class="status">${esc(statusLabel[c.status] || c.status)}</span></span></div>
+  <div class="row__cell"><span class="row__label">Start</span>${c.omgang ? `${esc(fmtDate(c.omgang.start, { day: 'numeric', month: 'short', year: 'numeric' }))}<small>Sista anmälan ${esc(fmtDate(c.omgang.sista_anmalan, { day: 'numeric', month: 'short' }))}</small>` : `<span><span class="status">${esc(statusLabel[c.status] || c.status)}</span></span>`}</div>
 </li>`;
 
 const index = layout({
@@ -148,7 +161,7 @@ const index = layout({
   </div>
   <section class="list" id="results" aria-labelledby="list-heading">
     <div class="list__head" aria-hidden="true">
-      <span id="list-heading">Uppdragsutbildningar</span><span>Omfattning</span><span>Format</span><span>Status</span>
+      <span id="list-heading">Uppdragsutbildningar</span><span>Omfattning</span><span>Format</span><span>Start</span>
     </div>
     <ul class="rows">
 ${courses.map(row).join('\n')}
@@ -184,6 +197,28 @@ ${courses.length ? '<script src="assets/app.js"></script>' : ''}`,
 // ---------- Kurssida ----------
 const fact = (k, v) => (v ? `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>` : '');
 const tags = (list) => `<span class="taglist">${(list || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</span>`;
+const pdfName = (c) => `underlag-${c.slug}.pdf`;
+const underlagHref = (c) => (CHROME ? pdfName(c) : 'underlag/');
+const traffar = (c) => (c.omgang && c.omgang.traffar) || [];
+
+const datumLista = (c) => `<ol class="dates">${traffar(c).map((d, i) => `
+      <li><span class="dates__n">${i + 1}</span><span><strong>${esc(cap(fmtDate(d, { weekday: 'long', day: 'numeric', month: 'long' })))}</strong> ${esc(klockslag(c.omgang.tid))}</span></li>`).join('')}
+    </ol>`;
+
+const saljblock = (c) => `
+    ${(c.efter_kursen || []).length ? `<h2>Efter kursen kan du</h2>
+    <ul class="checklist">${c.efter_kursen.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+    ${(c.passar || []).length ? `<h2>Kursen passar dig som</h2>
+    <ul>${c.passar.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+    ${c.tidsatgang ? `<h2>Så mycket tid tar det</h2><p>${esc(c.tidsatgang)}</p>` : ''}
+    ${c.omgang ? `<h2>Kursdatum vårterminen ${c.omgang.start.getUTCFullYear()}</h2>
+    ${datumLista(c)}
+    <p class="muted">${esc(c.omgang.plats)}. Sista anmälningsdag är ${esc(fmtDate(c.omgang.sista_anmalan))}.</p>` : ''}
+    <div class="cta-row">
+      <a class="btn btn--yellow" href="boka/">Boka plats</a>
+      <a class="btn btn--outline" href="${underlagHref(c)}" download>Underlag till din chef (PDF)</a>
+    </div>`;
+
 const coursePage = (c) => layout({
   title: `${c.titel} – ${site.titel}`,
   desc: c.sammanfattning,
@@ -193,7 +228,7 @@ const coursePage = (c) => layout({
 <section class="band course-band">
   <div class="wrap">
     <div>
-      <span class="status">${esc(statusLabel[c.status] || c.status)}</span>
+      <span class="status">${c.omgang ? `Start ${esc(fmtDate(c.omgang.start))}` : esc(statusLabel[c.status] || c.status)}</span>
       <h1>${esc(c.titel)}</h1>
       ${c.undertitel ? `<p class="undertitel">${esc(c.undertitel)}</p>` : ''}
     </div>
@@ -202,26 +237,162 @@ const coursePage = (c) => layout({
 <div class="wrap course-grid">
   <article class="prose">
     <p class="lead">${esc(c.sammanfattning)}</p>
-    ${c.html}
+    ${saljblock(c)}
+    <section class="kursplan" id="kursplan" aria-labelledby="kursplan-rubrik">
+      <h2 id="kursplan-rubrik">Kursplan</h2>
+      ${demote(c.html)}
+    </section>
   </article>
   <aside class="factbox" aria-labelledby="fakta">
     <h2 id="fakta">Snabbfakta</h2>
     <dl>
+      ${c.omgang ? fact('Start', `${esc(fmtDate(c.omgang.start))}<br><span class="note-inline">${traffar(c).length} träffar, ${esc(c.omgang.tid)}</span>`) : ''}
+      ${c.omgang ? fact('Plats', esc(c.omgang.plats)) : ''}
       ${fact('Omfattning', esc(hp(c)) + (c.omfattning && c.omfattning.upplagg ? ` · ${esc(c.omfattning.upplagg)}` : ''))}
       ${fact('Studietid', c.omfattning && c.omfattning.timmar ? `ca ${esc(c.omfattning.timmar)} timmar` : '')}
-      ${fact('Format', esc(c.format))}
-      ${fact('Nivå', esc(c.niva))}
-      ${fact('Språk', esc(c.sprak))}
+      ${fact('Pris', `${esc(kr(c.pris))} per deltagare<br><span class="note-inline">Kursmaterial och examination ingår.</span>`)}
+      ${c.omgang ? fact('Sista anmälan', `${esc(fmtDate(c.omgang.sista_anmalan))}${c.omgang.platser ? `<br><span class="note-inline">${esc(c.omgang.platser)} platser</span>` : ''}`) : ''}
       ${fact('Målgrupp', tags(c.malgrupper))}
-      ${fact('Ämnen', tags(c.amnen))}
-      ${fact('Pris', esc(c.pris))}
       ${(site.ingar || []).length ? fact('Det här ingår', `<ul class="factbox__list">${site.ingar.map((f) => `<li>${esc(f.rubrik)}</li>`).join('')}</ul>${c.natverk ? `<span class="note-inline">Ert fokus i nätverket: ${esc(c.natverk)}</span>` : ''}<br><a class="factbox__link" href="../../#ingar">Läs mer om förmånerna</a>`) : ''}
     </dl>
-    <a class="btn btn--yellow btn--block" href="mailto:${esc(site.kontakt)}?subject=${encodeURIComponent('Intresse: ' + c.titel)}">Gör en intresseanmälan</a>
-    <p class="note">Uppdragsutbildning beställs av en organisation. Vi anpassar gärna upplägget efter er.</p>
+    <a class="btn btn--yellow btn--block" href="boka/">Boka plats</a>
+    <a class="btn btn--outline-light btn--block" href="${underlagHref(c)}" download>Underlag till din chef (PDF)</a>
+    <p class="note">Bokningen görs av din arbetsgivare, och fakturan skickas till organisationen. Du kan avboka utan kostnad fram till sista anmälningsdag.</p>
   </aside>
 </div>`,
 });
+
+// ---------- Bokningssida ----------
+const field = (id, label, input, hint) => `
+      <div class="field"><label for="${id}">${label}</label>${hint ? `<span class="field__hint" id="${id}-hint">${hint}</span>` : ''}${input}</div>`;
+const inp = (id, type = 'text', attrs = '') => `<input id="${id}" name="${id}" type="${type}" ${attrs}>`;
+const bookingPage = (c) => layout({
+  title: `Boka plats: ${c.titel} – ${site.titel}`,
+  desc: `Boka plats på ${c.titel}.`,
+  depth: 3,
+  crumbs: [[c.titel, '../'], 'Boka plats'],
+  body: `
+<section class="band course-band">
+  <div class="wrap"><div>
+    <span class="status">Start ${esc(fmtDate(c.omgang.start))}</span>
+    <h1>Boka plats</h1>
+    <p class="undertitel">${esc(c.titel)}</p>
+  </div></div>
+</section>
+<div class="wrap course-grid">
+  <div>
+    <form class="form" id="boka" novalidate data-kurs="${esc(c.titel)}" data-start="${esc(fmtDate(c.omgang.start))}" data-endpoint="${esc(site.bokning_endpoint || '')}" data-kontakt="${esc(site.kontakt)}">
+      <p class="lead">Fyll i uppgifterna nedan. Vi bekräftar bokningen inom två arbetsdagar och skickar fakturan till organisationen när kursen har börjat. Fält märkta * är obligatoriska.</p>
+      <div class="form__errors" id="fel" tabindex="-1" hidden></div>
+
+      <fieldset>
+        <legend>Kursomgång</legend>
+        <label class="choice"><input type="radio" name="omgang" value="${esc(fmtDate(c.omgang.start))}" checked required>
+          <span><strong>Vårterminen ${c.omgang.start.getUTCFullYear()}</strong>, start ${esc(fmtDate(c.omgang.start))}<br><span class="muted">${traffar(c).length} träffar, ${esc(c.omgang.tid)} · ${esc(c.omgang.plats)}</span></span></label>
+        ${c.omfattning && c.omfattning.hp ? `<p class="field__label">Vill du ha högskolepoäng? *</p>
+        <label class="choice"><input type="radio" name="variant" value="Med examination (${esc(hp(c))})" checked> <span>Ja, med examination (${esc(hp(c))})<br><span class="muted">Kräver grundläggande behörighet. Vi hjälper dig att registrera dig.</span></span></label>
+        <label class="choice"><input type="radio" name="variant" value="Utan examination"> <span>Nej, utan examination</span></label>` : ''}
+      </fieldset>
+
+      <fieldset>
+        <legend>Deltagare</legend>
+        <div class="field-row">
+        ${field('fornamn', 'Förnamn *', inp('fornamn', 'text', 'required autocomplete="given-name"'))}
+        ${field('efternamn', 'Efternamn *', inp('efternamn', 'text', 'required autocomplete="family-name"'))}
+        </div>
+        <div class="field-row">
+        ${field('epost', 'E-post i tjänsten *', inp('epost', 'email', 'required autocomplete="email"'))}
+        ${field('telefon', 'Telefon', inp('telefon', 'tel', 'autocomplete="tel"'))}
+        </div>
+        ${field('roll', 'Roll eller titel *', inp('roll', 'text', 'required autocomplete="organization-title"'))}
+        ${field('antal', 'Antal deltagare från er organisation *', inp('antal', 'number', 'required min="1" max="' + (c.omgang.platser || 30) + '" value="1" inputmode="numeric"'))}
+        ${field('fler', 'Fler deltagare', '<textarea id="fler" name="fler" rows="3" aria-describedby="fler-hint"></textarea>', 'Namn, roll och e-post för övriga deltagare, en per rad.')}
+      </fieldset>
+
+      <fieldset>
+        <legend>Organisation och faktura</legend>
+        <div class="field-row">
+        ${field('organisation', 'Organisation *', inp('organisation', 'text', 'required autocomplete="organization"'))}
+        ${field('orgnr', 'Organisationsnummer *', inp('orgnr', 'text', 'required inputmode="numeric" pattern="\\d{6}-?\\d{4}" placeholder="556677-8899" aria-describedby="orgnr-hint"'), 'Tio siffror.')}
+        </div>
+        ${field('sektor', 'Sektor *', `<select id="sektor" name="sektor" required><option value="">Välj</option>${['Statlig myndighet', 'Kommun eller region', 'Idéburen organisation', 'Företag', 'Annan'].map((o) => `<option>${o}</option>`).join('')}</select>`)}
+        ${field('faktura', 'Fakturaadress *', '<textarea id="faktura" name="faktura" rows="3" required autocomplete="street-address"></textarea>')}
+        <div class="field-row">
+        ${field('referens', 'Fakturareferens *', inp('referens', 'text', 'required aria-describedby="referens-hint"'), 'Referenskod eller beställar-id.')}
+        ${field('peppol', 'Peppol-id för e-faktura', inp('peppol', 'text', 'aria-describedby="peppol-hint"'), 'Gäller offentliga köpare.')}
+        </div>
+        ${field('godkannare', 'Den som godkänner kostnaden *', inp('godkannare', 'text', 'required aria-describedby="godkannare-hint"'), 'Namn och e-post till din chef eller beställare.')}
+        ${field('finansiering', 'Hur finansieras utbildningen?', `<select id="finansiering" name="finansiering"><option>Egen budget</option><option>Omställningsfonden</option><option>Trygghetsrådet TRS</option><option>Vet inte än</option></select>`)}
+      </fieldset>
+
+      <fieldset>
+        <legend>Övrigt</legend>
+        ${field('anpassning', 'Behöver du någon anpassning?', '<textarea id="anpassning" name="anpassning" rows="2" aria-describedby="anpassning-hint"></textarea>', 'Till exempel tillgänglighet, kost eller tekniska hjälpmedel.')}
+        ${field('meddelande', 'Vad hoppas du få ut av kursen?', '<textarea id="meddelande" name="meddelande" rows="3"></textarea>')}
+        <label class="choice"><input type="checkbox" name="natverk" value="Ja"> <span>Ja, jag vill gå med i nätverket för deltagare och få nyhetsbrevet med ny forskning.</span></label>
+        <label class="choice"><input type="checkbox" name="villkor" value="Ja" required> <span>Jag har godkännande från min arbetsgivare och accepterar villkoren: bokningen blir bindande efter sista anmälningsdag, och platsen kan då överlåtas till en kollega. *</span></label>
+        <p class="muted small">Vi behandlar uppgifterna för att administrera bokningen, enligt dataskyddsförordningen (GDPR). Uppgifter om nätverket sparar vi bara om du har kryssat i rutan ovan.</p>
+      </fieldset>
+
+      <button class="btn btn--yellow" type="submit">Skicka bokning</button>
+    </form>
+    <div class="confirm" id="tack" tabindex="-1" hidden>
+      <h2>Tack för din bokning!</h2>
+      <p>Vi har tagit emot din bokning av <strong>${esc(c.titel)}</strong> med start ${esc(fmtDate(c.omgang.start))}. En bekräftelse skickas till <strong data-fill="epost"></strong> inom två arbetsdagar.</p>
+      <p><a href="../">Tillbaka till kursen</a></p>
+    </div>
+  </div>
+  <aside class="factbox" aria-labelledby="fakta">
+    <h2 id="fakta">${esc(c.titel)}</h2>
+    <dl>
+      ${fact('Kursdatum', traffar(c).map((d) => esc(fmtDate(d, { day: 'numeric', month: 'short' }))).join(', ') + `<br><span class="note-inline">${esc(c.omgang.tid)}</span>`)}
+      ${fact('Plats', esc(c.omgang.plats))}
+      ${fact('Pris', `${esc(kr(c.pris))} per deltagare`)}
+      ${fact('Sista anmälan', esc(fmtDate(c.omgang.sista_anmalan)))}
+    </dl>
+    <a class="btn btn--outline-light btn--block" href="../${underlagHref(c)}" download>Underlag till din chef (PDF)</a>
+  </aside>
+</div>
+<script src="../../../assets/boka.js"></script>`,
+});
+
+// ---------- Underlag till chefen (skrivs ut som PDF) ----------
+const underlagPage = (c) => `<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Underlag: ${esc(c.titel)}</title>
+<link rel="stylesheet" href="../../../assets/tokens.css"><link rel="stylesheet" href="../../../assets/underlag.css">
+</head><body class="underlag">
+<header class="u-band">
+  <p class="u-kicker">Underlag för beslut om kompetensutveckling</p>
+  <h1>${esc(c.titel)}</h1>
+  <p class="u-sub">${esc(c.undertitel || '')}</p>
+  <p class="u-from">${esc(site.avsandare)}</p>
+</header>
+<p class="u-intro">Jag vill gå kursen <strong>${esc(c.titel)}</strong>. Här är en sammanfattning av vad den ger vår verksamhet, vad den kostar och hur mycket tid den tar.</p>
+<div class="u-grid">
+  <div>
+    ${(c.nytta || []).length ? `<h2>Vad verksamheten får</h2><ul>${c.nytta.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+    ${(c.efter_kursen || []).length ? `<h2>Efter kursen kan jag</h2><ul>${c.efter_kursen.map((t) => `<li>${esc(t.charAt(0).toLowerCase() + t.slice(1))}</li>`).join('')}</ul>` : ''}
+    <h2>Det här ingår</h2>
+    <ul>${(site.ingar || []).map((f) => `<li><strong>${esc(f.rubrik)}.</strong> ${esc(f.kort || '')}</li>`).join('')}</ul>
+  </div>
+  <aside class="u-facts">
+    <dl>
+      ${c.omgang ? `<dt>Kursdatum</dt><dd>${traffar(c).map((d) => esc(fmtDate(d, { weekday: 'short', day: 'numeric', month: 'short' }))).join('<br>')}<br>${esc(klockslag(c.omgang.tid))}</dd>` : ''}
+      ${c.omgang ? `<dt>Plats</dt><dd>${esc(c.omgang.plats)}</dd>` : ''}
+      ${c.franvaro ? `<dt>Tid från arbetet</dt><dd>${esc(c.franvaro)}</dd>` : ''}
+      <dt>Omfattning</dt><dd>${esc(hp(c))}${c.omfattning && c.omfattning.timmar ? `, ca ${esc(c.omfattning.timmar)} timmars studier` : ''}</dd>
+      <dt>Pris</dt><dd><strong>${esc(kr(c.pris))}</strong> per deltagare, inklusive kursmaterial och examination</dd>
+      ${c.omgang ? `<dt>Sista anmälan</dt><dd>${esc(fmtDate(c.omgang.sista_anmalan))}</dd>` : ''}
+    </dl>
+  </aside>
+</div>
+<section class="u-foot">
+  <div><h2>Finansiering</h2><p>Kommuner och regioner kan söka stöd för kompetensutveckling hos Omställningsfonden. Idéburna organisationer kan söka hos Trygghetsrådet TRS.</p></div>
+  <div><h2>Så bokar vi</h2><p>${siteUrl ? `Boka på <strong>${esc(siteUrl.replace(/^https?:\/\//, ''))}/kurser/${esc(c.slug)}/boka/</strong>` : 'Boka via kurskatalogen'}${c.omgang ? ` senast ${esc(fmtDate(c.omgang.sista_anmalan))}` : ''}. Fakturan skickas till organisationen när kursen har börjat. Frågor: ${esc(site.kontakt)}</p></div>
+</section>
+</body></html>`;
 
 // ---------- Designsystem ----------
 const EXEMPEL = [{ slug: 'exempel', titel: 'Exempelkurs', undertitel: 'Undertitel som förklarar kursen', status: 'utkast', format: 'Distans', omfattning: { hp: 3, upplagg: '5 webbinarier' } }];
@@ -269,7 +440,7 @@ const dsPage = layout({
     <h2>Knappar</h2>
     <p class="muted">Knapparna är kantiga och skrivs med versaler i fet stil. Standardhöjden är 55 px, som på sh.se. Text på gul bakgrund är alltid mörk, aldrig vit.</p>
     <div class="ds-stack">
-      <a class="btn btn--yellow" href="#">Gör en intresseanmälan</a>
+      <a class="btn btn--yellow" href="#">Boka plats</a>
       <a class="btn btn--blue" href="#">Anpassa</a>
       <a class="btn btn--dark btn--sm" href="#">Så fungerar uppdragsutbildning</a>
       <button class="btn btn--yellow-border" type="button" style="min-width:96px">Sök</button>
@@ -295,7 +466,7 @@ const dsPage = layout({
     <h2>Träfflista</h2>
     <p class="muted">Listan har ett blått rubrikband med kolumnnamn i versaler. Raderna är minst 55 px höga, med fetstilt och understruket kursnamn och kolumner avdelade med linjer. På mobil staplas kolumnerna och får egna etiketter.</p>
     <div class="list">
-      <div class="list__head"><span>Uppdragsutbildningar</span><span>Omfattning</span><span>Format</span><span>Status</span></div>
+      <div class="list__head"><span>Uppdragsutbildningar</span><span>Omfattning</span><span>Format</span><span>Start</span></div>
       <ul class="rows">${(courses.length ? courses.slice(0, 2) : EXEMPEL).map(row).join('').replace(/href="kurser\//g, 'href="../kurser/')}</ul>
     </div>
   </section>
@@ -306,9 +477,9 @@ const dsPage = layout({
       <aside class="factbox" style="position:static;max-width:340px">
         <h2>Snabbfakta</h2>
         <dl><div><dt>Omfattning</dt><dd>3 hp · 4 heldagar</dd></div><div><dt>Målgrupp</dt><dd>${tags(['Offentlig sektor', 'Företag'])}</dd></div></dl>
-        <a class="btn btn--yellow btn--block" href="#">Gör en intresseanmälan</a>
+        <a class="btn btn--yellow btn--block" href="#">Boka plats</a>
       </aside>
-      <div class="ds-stack">${tags(['AI', 'Kommunikation', 'Framsyn'])}<span class="status">Under utveckling</span><button class="active-chip" type="button">Distans <span aria-hidden="true">×</span></button></div>
+      <div class="ds-stack">${tags(['AI', 'Kommunikation', 'Framsyn'])}<span class="status">Start 19 januari 2027</span><button class="active-chip" type="button">Distans <span aria-hidden="true">×</span></button></div>
     </div>
   </section>
 </div>`,
@@ -322,6 +493,12 @@ for (const c of courses) {
   const dir = path.join(OUT, 'kurser', c.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), coursePage(c));
+  if (c.omgang) {
+    fs.mkdirSync(path.join(dir, 'boka'));
+    fs.writeFileSync(path.join(dir, 'boka', 'index.html'), bookingPage(c));
+  }
+  fs.mkdirSync(path.join(dir, 'underlag'));
+  fs.writeFileSync(path.join(dir, 'underlag', 'index.html'), underlagPage(c));
 }
 fs.mkdirSync(path.join(OUT, 'designsystem'));
 fs.writeFileSync(path.join(OUT, 'designsystem', 'index.html'), dsPage);
@@ -334,4 +511,17 @@ for (const [pkg, files] of FONTS) {
 fs.writeFileSync(path.join(OUT, 'kurser.json'), JSON.stringify(courses.map(({ html, text, ...c }) => c), null, 2));
 if (fs.existsSync(path.join(ROOT, 'CNAME'))) fs.copyFileSync(path.join(ROOT, 'CNAME'), path.join(OUT, 'CNAME'));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+
+// Underlagen skrivs ut till PDF när alla filer, även typsnitten, finns på plats.
+if (CHROME) {
+  for (const c of courses) {
+    const dir = path.join(OUT, 'kurser', c.slug);
+    execFileSync(CHROME, ['--headless', '--disable-gpu', '--no-pdf-header-footer', '--print-to-pdf-no-header',
+      `--print-to-pdf=${path.join(dir, pdfName(c))}`, `file://${path.join(dir, 'underlag', 'index.html')}`], { stdio: 'ignore', timeout: 60000 });
+    fs.rmSync(path.join(dir, 'underlag'), { recursive: true });
+  }
+} else {
+  console.warn('Chrome hittades inte. Underlagen blir webbsidor i stället för PDF (sätt CHROME_PATH).');
+}
 console.log(`Byggde ${courses.length} kurser + designsystem → dist/`);

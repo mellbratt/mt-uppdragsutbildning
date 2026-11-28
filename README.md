@@ -28,7 +28,13 @@ Kursfilerna (`kurser/*.md`) och det interna materialet (`research/`, `SESSIONSLO
 2. Återanvänd befintliga ämnen och målgrupper. De blir filterknappar, så stavningen måste vara exakt samma.
 3. `npm run serve` visar sajten på http://localhost:8080.
 
-`status` styr märkningen: `utkast`, `planerad`, `oppen` (öppen för intresseanmälan) eller `dold` (publiceras inte).
+`status` styr märkningen: `utkast`, `planerad`, `oppen` (öppen för bokning) eller `dold` (publiceras inte).
+
+Varje kurs med `omgang` får:
+- en bokningssida, `/kurser/<slug>/boka/`. Formuläret skickas som JSON till `bokning_endpoint` i `site.yml`, och om den är tom öppnas ett ifyllt mejl till kontaktadressen.
+- ett underlag till chefen, `underlag-<slug>.pdf`, som skrivs ut med Chrome vid bygget. Om Chrome saknas blir underlaget en webbsida. Sökvägen kan anges med `CHROME_PATH`.
+
+Sajten ska inte indexeras. Alla sidor har `noindex, nofollow` och `robots.txt` stänger ute sökmotorer.
 
 ## Publicera på GitHub Pages med egen domän
 

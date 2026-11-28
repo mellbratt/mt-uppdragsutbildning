@@ -3,11 +3,13 @@ titel: Kompetens mitt i karriären
 avsandare: Medieteknik · Södertörns högskola
 rubrik: Vad vill du lära dig?
 beskrivning: >-
-  Uppdragsutbildningar inom podd, AI, tjänstedesign och framsyn. De är byggda på forskning och
-  praktik och passar att gå vid sidan av jobbet. Vi ger dem för myndigheter, kommuner, regioner,
-  idéburna organisationer och företag.
+  Korta kurser för dig som vill ta nästa steg i jobbet. Lär dig använda AI med omdöme, utveckla
+  tjänster tillsammans med dem som använder dem, planera för flera möjliga framtider och berätta i
+  ljud. Kurserna går att kombinera med arbetet, och lärarna forskar i det de undervisar om.
 kontakt: kontakt@example.se   # TODO: byt till riktig adress
-sidfot: Katalogen är under uppbyggnad och kurserna är utkast. Innehåll, omfattning och pris kan ändras.
+# Dit skickas bokningsformuläret (POST med JSON). Tomt = formuläret öppnar ett mejl till kontaktadressen.
+bokning_endpoint: ''
+sidfot: Uppdragsutbildningar från Medieteknik vid Södertörns högskola, Alfred Nobels allé 7, Flemingsberg.
 # "Det här ingår" – förmåner för den som köper en uppdragsutbildning.
 # Förmånerna gäller i ett år efter kursen och ingår i priset (full kostnadstäckning).
 ingar_intro: >-
@@ -15,20 +17,24 @@ ingar_intro: >-
   efter kursen ingår de här förmånerna i priset.
 ingar:
   - rubrik: Ett nätverk på hela högskolan
+    kort: Nätverksträffar med yrkesverksamma från andra organisationer, med grupper per ämne.
     text: >-
       Deltagarna blir medlemmar i ett nätverk för alla som gått uppdragsutbildning på Södertörns
       högskola. Inom nätverket finns grupper med olika fokus, beroende på kurs. Ni träffar
       yrkesverksamma från andra myndigheter, kommuner, organisationer och företag, och vi ordnar
       nätverksträffar ett par gånger per år.
   - rubrik: Ny forskning löpande
+    kort: Nyhetsbrev och seminarier med ny forskning, skrivna för yrkesverksamma.
     text: >-
       Ni får ett nyhetsbrev med aktuell forskning, skrivet för yrkesverksamma, och inbjudningar till
       lunchseminarier, disputationer och rapportsläpp. Forskarna berättar själva om nya resultat.
   - rubrik: Uppföljning efter kursen
+    kort: En återträff efter ett halvår och uppdaterat kursmaterial i ett år.
     text: >-
       Ett halvår efter kursen träffas gruppen igen för att följa upp hur det gått att använda det ni
       lärt er. Kursmaterialet uppdateras under ett år, vilket är extra viktigt inom AI.
   - rubrik: Samverkan åt båda hållen
+    kort: Möjlighet att föreslå studentprojekt och delta i forskningsprojekt.
     text: >-
       Er organisation kan föreslå uppdrag till studentprojekt och examensarbeten, delta i
       forskningsprojekt och testbäddar eller gästföreläsa för våra studenter.
@@ -39,6 +45,9 @@ om: |
 
   - **Med eller utan högskolepoäng.** Ta en kortare version utan examination, eller en version med
     examination som ger högskolepoäng.
+  - **Så bokar ni.** Välj en kurs och klicka på *Boka plats*. Vi bekräftar bokningen inom två
+    arbetsdagar. Avbokning är kostnadsfri fram till sista anmälningsdag. Därefter är bokningen
+    bindande, men platsen kan överlåtas till en kollega.
   - **Hela grupper eller enstaka deltagare.** En organisation kan köpa en hel kursomgång eller
     platser i en omgång som flera organisationer delar.
   - **Finansiering.** Kommuner och regioner kan söka stöd för kompetensutveckling hos
