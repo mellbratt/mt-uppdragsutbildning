@@ -36,7 +36,20 @@ Varje kurs med `omgang` får:
 
 Sajten ska inte indexeras. Alla sidor har `noindex, nofollow` och `robots.txt` stänger ute sökmotorer.
 
-## Publicera på GitHub Pages med egen domän
+## Publicera
+
+Sajten ligger på https://mellbratt.github.io/mt-uppdragsutbildning/. Den byggs lokalt, eftersom
+kursfilerna inte finns i git, och publiceras med:
+
+```
+npm run deploy
+```
+
+Skriptet `deploy.sh` bygger `dist/` och lägger det på grenen `gh-pages`, som GitHub Pages
+publicerar från. Arbetsflödet i `.github/workflows/pages.yml` används inte så länge kursfilerna
+ligger utanför git.
+
+### Egen domän
 
 1. Skapa ett repo på GitHub och pusha till `main`.
 2. Gå till *Settings → Pages → Source* och välj **GitHub Actions**.

@@ -6,7 +6,9 @@ beskrivning: >-
   Korta kurser för dig som vill ta nästa steg i jobbet. Lär dig använda AI med omdöme, utveckla
   tjänster tillsammans med dem som använder dem, planera för flera möjliga framtider och berätta i
   ljud. Kurserna går att kombinera med arbetet, och lärarna forskar i det de undervisar om.
-kontakt: kontakt@example.se   # TODO: byt till riktig adress
+kontakt: anders.mellbratt@sh.se
+# Sajtens adress. Används i underlaget till chefen. En CNAME-fil går före.
+url: https://mellbratt.github.io/mt-uppdragsutbildning
 # Dit skickas bokningsformuläret (POST med JSON). Tomt = formuläret öppnar ett mejl till kontaktadressen.
 bokning_endpoint: ''
 sidfot: Uppdragsutbildningar från Medieteknik vid Södertörns högskola, Alfred Nobels allé 7, Flemingsberg.

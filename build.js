@@ -30,7 +30,7 @@ const klockslag = (tid) => (String(tid || '').match(/\d.*$/) || [''])[0];
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // h2 → h3, h3 → h4: kursplanen hamnar under rubriken "Kursplan".
 const demote = (html) => html.replace(/<(\/?)h3/g, '<$1h4').replace(/<(\/?)h2/g, '<$1h3');
-const siteUrl = site.url || (fs.existsSync(path.join(ROOT, 'CNAME')) ? `https://${fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim()}` : '');
+const siteUrl = fs.existsSync(path.join(ROOT, 'CNAME')) ? `https://${fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim()}` : (site.url || '');
 
 // Chrome används för att skriva ut underlaget till chefen som PDF. Saknas Chrome blir underlaget en webbsida.
 const CHROME = [process.env.CHROME_PATH, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser']
