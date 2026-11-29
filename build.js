@@ -390,7 +390,7 @@ const underlagPage = (c) => `<!doctype html>
 </div>
 <section class="u-foot">
   <div><h2>Finansiering</h2><p>Kommuner och regioner kan söka stöd för kompetensutveckling hos Omställningsfonden. Idéburna organisationer kan söka hos Trygghetsrådet TRS.</p></div>
-  <div><h2>Så bokar vi</h2><p>${siteUrl ? `Boka på <strong>${esc(siteUrl.replace(/^https?:\/\//, ''))}/kurser/${esc(c.slug)}/boka/</strong>` : 'Boka via kurskatalogen'}${c.omgang ? ` senast ${esc(fmtDate(c.omgang.sista_anmalan))}` : ''}. Fakturan skickas till organisationen när kursen har börjat. Frågor: ${esc(site.kontakt)}</p></div>
+  <div><h2>Så bokar vi</h2><p>Boka via kurssidan${c.omgang ? ` senast ${esc(fmtDate(c.omgang.sista_anmalan))}` : ''}${siteUrl ? `: <a class="u-url" href="${esc(siteUrl)}/kurser/${esc(c.slug)}/">${esc(siteUrl.replace(/^https?:\/\//, ''))}/kurser/${esc(c.slug)}/</a>` : ''}. Fakturan skickas till organisationen när kursen har börjat. Frågor: ${esc(site.kontakt)}</p></div>
 </section>
 </body></html>`;
 
@@ -519,6 +519,8 @@ if (CHROME) {
     const dir = path.join(OUT, 'kurser', c.slug);
     execFileSync(CHROME, ['--headless', '--disable-gpu', '--no-pdf-header-footer', '--print-to-pdf-no-header',
       `--print-to-pdf=${path.join(dir, pdfName(c))}`, `file://${path.join(dir, 'underlag', 'index.html')}`], { stdio: 'ignore', timeout: 60000 });
+    const sidor = (fs.readFileSync(path.join(dir, pdfName(c)), 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    if (sidor !== 1) console.warn(`VARNING: underlaget för ${c.titel} blev ${sidor} sidor. Korta texten (nytta, efter_kursen, franvaro).`);
     fs.rmSync(path.join(dir, 'underlag'), { recursive: true });
   }
 } else {
