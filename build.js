@@ -169,7 +169,7 @@ ${courses.map(row).join('\n')}
     <p id="empty" class="empty" hidden>Inga kurser matchar din sökning. Ta bort ett filter, eller <a href="mailto:${esc(site.kontakt)}">hör av dig</a> så tar vi fram en utbildning som passar er.</p>
   </section>` : `<section class="list" style="margin-top:var(--space-5)">
     <div class="list__head"><span>Uppdragsutbildningar</span></div>
-    <p class="empty">Kurserna publiceras inom kort. Vi tar fram utbildningar inom AI, podd, tjänstedesign och framsyn. Vill du veta mer redan nu? <a href="mailto:${esc(site.kontakt)}">Hör av dig</a>.</p>
+    <p class="empty">Kurserna publiceras inom kort. Vi tar fram utbildningar inom AI, tillgänglighet, klarspråk, tjänstedesign, framsyn och podd. Vill du veta mer redan nu? <a href="mailto:${esc(site.kontakt)}">Hör av dig</a>.</p>
   </section>`}
 
   ${(site.ingar || []).length ? `<section class="perks" id="ingar" aria-labelledby="ingar-rubrik">
@@ -250,7 +250,7 @@ const coursePage = (c) => layout({
       ${c.omgang ? fact('Plats', esc(c.omgang.plats)) : ''}
       ${fact('Omfattning', esc(hp(c)) + (c.omfattning && c.omfattning.upplagg ? ` · ${esc(c.omfattning.upplagg)}` : ''))}
       ${fact('Studietid', c.omfattning && c.omfattning.timmar ? `ca ${esc(c.omfattning.timmar)} timmar` : '')}
-      ${fact('Pris', `${esc(kr(c.pris))} per deltagare<br><span class="note-inline">Kursmaterial och examination ingår.</span>`)}
+      ${fact('Pris', `${esc(kr(c.pris))} per deltagare<br><span class="note-inline">${c.omfattning && c.omfattning.hp ? 'Kursmaterial och examination ingår.' : 'Kursmaterial och kursintyg ingår.'}</span>`)}
       ${c.omgang ? fact('Sista anmälan', `${esc(fmtDate(c.omgang.sista_anmalan))}${c.omgang.platser ? `<br><span class="note-inline">${esc(c.omgang.platser)} platser</span>` : ''}`) : ''}
       ${fact('Målgrupp', tags(c.malgrupper))}
       ${(site.ingar || []).length ? fact('Det här ingår', `<ul class="factbox__list">${site.ingar.map((f) => `<li>${esc(f.rubrik)}</li>`).join('')}</ul>${c.natverk ? `<span class="note-inline">Ert fokus i nätverket: ${esc(c.natverk)}</span>` : ''}<br><a class="factbox__link" href="../../#ingar">Läs mer om förmånerna</a>`) : ''}
@@ -383,7 +383,7 @@ const underlagPage = (c) => `<!doctype html>
       ${c.omgang ? `<dt>Plats</dt><dd>${esc(c.omgang.plats)}</dd>` : ''}
       ${c.franvaro ? `<dt>Tid från arbetet</dt><dd>${esc(c.franvaro)}</dd>` : ''}
       <dt>Omfattning</dt><dd>${esc(hp(c))}${c.omfattning && c.omfattning.timmar ? `, ca ${esc(c.omfattning.timmar)} timmars studier` : ''}</dd>
-      <dt>Pris</dt><dd><strong>${esc(kr(c.pris))}</strong> per deltagare, inklusive kursmaterial och examination</dd>
+      <dt>Pris</dt><dd><strong>${esc(kr(c.pris))}</strong> per deltagare, inklusive kursmaterial och ${c.omfattning && c.omfattning.hp ? 'examination' : 'kursintyg'}</dd>
       ${c.omgang ? `<dt>Sista anmälan</dt><dd>${esc(fmtDate(c.omgang.sista_anmalan))}</dd>` : ''}
     </dl>
   </aside>
