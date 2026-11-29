@@ -7,6 +7,7 @@ const path = require('path');
 const yaml = require('js-yaml');
 const { marked } = require('marked');
 const { execFileSync } = require('child_process');
+const crypto = require('crypto');
 
 const ROOT = __dirname;
 const SRC = path.join(ROOT, 'kurser');
@@ -18,6 +19,9 @@ const FONTS = [
   ['@fontsource/bodoni-moda', ['bodoni-moda-latin-400-normal', 'bodoni-moda-latin-400-italic', 'bodoni-moda-latin-500-normal']],
 ];
 
+// Versionsnummer per fil, så att webbläsaren hämtar en ny version när filen ändras.
+const v = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(__dirname, 'assets', f))).digest('hex').slice(0, 8);
+const asset = (f) => `assets/${f}?v=${v(f)}`;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slugify = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -71,8 +75,8 @@ const layout = ({ title, desc, body, depth = 0, current = 'kurser', crumbs = [] 
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="${base}assets/fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${base}assets/tokens.css">
-<link rel="stylesheet" href="${base}assets/style.css">
+<link rel="stylesheet" href="${base}${asset('tokens.css')}">
+<link rel="stylesheet" href="${base}${asset('style.css')}">
 </head>
 <body>
 <a class="visually-hidden" href="#main">Gå till innehåll</a>
@@ -191,7 +195,7 @@ ${courses.map(row).join('\n')}
     hp: [c.omfattning && c.omfattning.hp ? 'Med högskolepoäng' : 'Utan högskolepoäng'],
     text: [c.titel, c.undertitel, c.sammanfattning, (c.amnen || []).join(' '), (c.nyckelord || []).join(' '), c.text].join(' ').toLowerCase(),
   }))).replace(/</g, '\\u003c')}</script>
-${courses.length ? '<script src="assets/app.js"></script>' : ''}`,
+${courses.length ? `<script src="${asset('app.js')}"></script>` : ''}`,
 });
 
 // ---------- Kurssida ----------
@@ -353,7 +357,7 @@ const bookingPage = (c) => layout({
     <a class="btn btn--outline-light btn--block" href="../${underlagHref(c)}" download>Underlag till din chef (PDF)</a>
   </aside>
 </div>
-<script src="../../../assets/boka.js"></script>`,
+<script src="../../../${asset('boka.js')}"></script>`,
 });
 
 // ---------- Underlag till chefen (skrivs ut som PDF) ----------
@@ -361,7 +365,7 @@ const underlagPage = (c) => `<!doctype html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Underlag: ${esc(c.titel)}</title>
-<link rel="stylesheet" href="../../../assets/tokens.css"><link rel="stylesheet" href="../../../assets/underlag.css">
+<link rel="stylesheet" href="../../../${asset('tokens.css')}"><link rel="stylesheet" href="../../../${asset('underlag.css')}">
 </head><body class="underlag">
 <header class="u-band">
   <p class="u-kicker">Underlag för beslut om kompetensutveckling</p>
