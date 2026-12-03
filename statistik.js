@@ -36,7 +36,7 @@ async function hamta() {
     const q = new URLSearchParams({ start: hour(start), end: hour(end), limit: '100' });
     alla.forEach((h) => q.append('exclude_paths', String(h.path_id)));
     const res = await fetch(`${API}/stats/hits?${q}`, { headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' } });
-    if (!res.ok) throw new Error(`GoatCounter svarade ${res.status}: ${await res.text()}`);
+    if (!res.ok) throw new Error(`GoatCounter svarade ${res.status} på ${q}: ${await res.text()}`);
     const data = await res.json();
     alla.push(...(data.hits || []));
     if (!data.more || !(data.hits || []).length) break;
@@ -50,10 +50,10 @@ async function hamta() {
   // Sökvägar normaliseras: utan ledande snedstreck, utan sajtens undermapp och utan ?parametrar.
   const sum = {};
   for (const h of hits) {
-    const p = h.path.replace(/\?.*$/, '').replace(/^\/?(mt-uppdragsutbildning\/)?/, '');
+    const p = h.path.replace(/\?.*$/, '').replace(/^\/+/, '').replace(/^mt-uppdragsutbildning(\/|$)/, '').replace(/\/+$/, '');
     sum[p] = (sum[p] || 0) + (h.count || 0);
   }
-  const n = (p) => sum[p] || 0;
+  const n = (p) => sum[p.replace(/\/+$/, '')] || 0;
   const borjar = (pre) => Object.entries(sum).filter(([p]) => p.startsWith(pre)).reduce((a, [, c]) => a + c, 0);
 
   const rader = kurser.map((k) => ({
