@@ -36,6 +36,8 @@ Varje kurs med `omgang` får:
 
 Alla kurser kan väljas på distans, som hybrid eller på campus, dagtid eller kvällstid. Formaten och deras förklaringar står i `format_val` i `site.yml`. Kvällstiden står i `kvall` i kursfilen. På kurssidan och i bokningen visar `assets/val.js` datum och plats för valt upplägg, och valet följer med i bokningen.
 
+Statistik per kurs: `npm run statistik` (senaste 30 dagarna) eller `npm run statistik -- 7`. Skriptet kräver en API-nyckel från GoatCounter i filen `.goatcounter-token`, som inte finns i git. Nya kurser kommer med automatiskt.
+
 Besök och klick räknas med GoatCounter, utan kakor (`goatcounter` i `site.yml`). Statistiken finns på https://uppdragsutbildning.goatcounter.com. Händelserna heter:
 - `filter/<grupp>/<värde>` och `sok/<sökord>` i katalogen
 - `val/<kurs>/format/<format>` och `val/<kurs>/tid/<tid>` när någon väljer upplägg

@@ -77,7 +77,8 @@ const layout = ({ title, desc, body, depth = 0, current = 'kurser', crumbs = [] 
 <link rel="preload" href="${base}assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}${asset('tokens.css')}">
 <link rel="stylesheet" href="${base}${asset('style.css')}">
-${site.goatcounter ? `<script>window.spara=function(p){var g=function(){var gc=window.goatcounter;if(gc&&gc.count)gc.count({path:p,title:p,event:true})};if(window.goatcounter&&window.goatcounter.count)g();else window.addEventListener('load',g)}</script>
+${site.goatcounter ? `<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script>window.spara=function(p){var g=function(){var gc=window.goatcounter;if(gc&&gc.count)gc.count({path:p,title:p,event:true})};if(window.goatcounter&&window.goatcounter.count)g();else window.addEventListener('load',g)}</script>
 <script data-goatcounter="${esc(site.goatcounter)}" async src="https://gc.zgo.at/count.js"></script>` : '<script>window.spara=function(){}</script>'}
 </head>
 <body>
