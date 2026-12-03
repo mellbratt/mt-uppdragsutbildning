@@ -29,6 +29,11 @@
     history.replaceState(null, '', location.pathname + q);
   }
 
+  // Klick på Boka plats räknas med det upplägg som är valt, även om besökaren behållit förvalet
+  document.querySelectorAll('a[data-boka]').forEach((a) => a.addEventListener('click', () => {
+    window.spara(`boka-knapp/${slug}/${checked('format').value}/${checked('tid').value}`);
+  }));
+
   root.addEventListener('change', (e) => {
     if (!e.target.name) return;
     apply();

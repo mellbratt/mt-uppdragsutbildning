@@ -259,7 +259,7 @@ const saljblock = (c) => `
     ${perVariant(c, (f, t) => `${datumLista(c, f, t)}
     <p class="muted">${esc(platsText(c, f))}. Sista anmälningsdag är ${esc(fmtDate(c.omgang.sista_anmalan))}.</p>`)}` : ''}
     <div class="cta-row">
-      <a class="btn btn--yellow" href="boka/" data-boka data-goatcounter-click="boka-knapp/${esc(c.slug)}">Boka plats</a>
+      <a class="btn btn--yellow" href="boka/" data-boka>Boka plats</a>
       <a class="btn btn--outline" href="${underlagHref(c)}" download data-goatcounter-click="pdf/${esc(c.slug)}">Underlag till din chef (PDF)</a>
     </div>`;
 
@@ -299,7 +299,7 @@ const coursePage = (c) => layout({
       ${fact('Målgrupp', tags(c.malgrupper))}
       ${(site.ingar || []).length ? fact('Det här ingår', `<ul class="factbox__list">${site.ingar.map((f) => `<li>${esc(f.rubrik)}</li>`).join('')}</ul>${c.natverk ? `<span class="note-inline">Ert fokus i nätverket: ${esc(c.natverk)}</span>` : ''}<br><a class="factbox__link" href="../../#ingar">Läs mer om förmånerna</a>`) : ''}
     </dl>
-    <a class="btn btn--yellow btn--block" href="boka/" data-boka data-goatcounter-click="boka-knapp/${esc(c.slug)}">Boka plats</a>
+    <a class="btn btn--yellow btn--block" href="boka/" data-boka>Boka plats</a>
     <a class="btn btn--outline-light btn--block" href="${underlagHref(c)}" download data-goatcounter-click="pdf/${esc(c.slug)}">Underlag till din chef (PDF)</a>
     <p class="note">Bokningen görs av din arbetsgivare, och fakturan skickas till organisationen. Du kan avboka utan kostnad fram till sista anmälningsdag.</p>
   </aside>

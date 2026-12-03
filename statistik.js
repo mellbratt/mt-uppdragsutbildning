@@ -61,7 +61,7 @@ async function hamta() {
     Visningar: n(`kurser/${k.slug}/`),
     'Val av upplägg': borjar(`val/${k.slug}/`),
     'PDF chef': n(`pdf/${k.slug}`),
-    'Boka-klick': n(`boka-knapp/${k.slug}`),
+    'Boka-klick': n(`boka-knapp/${k.slug}`) + borjar(`boka-knapp/${k.slug}/`),
     Bokningssida: n(`kurser/${k.slug}/boka/`),
     'Påbörjade': n(`bokning/paborjad/${k.slug}`),
     Skickade: borjar(`bokning/skickad/${k.slug}/`),
@@ -76,6 +76,27 @@ async function hamta() {
     console.log(`\n${rubrik}`);
     r.forEach(([p, c]) => console.log(`  ${String(c).padStart(5)}  ${p.slice(pre.length)}`));
   };
+  // Upplägg per kurs. "Valt" räknar när besökaren byter format eller tid på kurssidan eller i bokningen.
+  // "Boka-klick" och "Skickade" räknar det upplägg som var valt när besökaren klickade eller skickade.
+  const UPPLAGG = ['Distans', 'Hybrid', 'På campus', 'Dagtid', 'Kvällstid'];
+  const perKurs = (rubrik, fn) => {
+    const t = {};
+    kurser.forEach((k) => {
+      const r = Object.fromEntries(UPPLAGG.map((u) => [u, fn(k.slug, u)]));
+      if (Object.values(r).some(Boolean)) t[k.titel] = r;
+    });
+    console.log(`\n${rubrik}`);
+    if (Object.keys(t).length) console.table(t); else console.log('  Inga ännu.');
+  };
+  const typ = (u) => (u.endsWith('tid') ? 'tid' : 'format');
+  perKurs('Valt upplägg på kurssidan och i bokningen', (slug, u) => n(`val/${slug}/${typ(u)}/${u}`));
+  const kombo = (pre) => (slug, u) => Object.entries(sum)
+    .filter(([p]) => p.startsWith(`${pre}/${slug}/`))
+    .filter(([p]) => p.split('/')[pre.split('/').length + (typ(u) === 'format' ? 1 : 2)] === u)
+    .reduce((a, [, c]) => a + c, 0);
+  perKurs('Upplägg vid klick på Boka plats', kombo('boka-knapp'));
+  perKurs('Upplägg i skickade bokningar', kombo('bokning/skickad'));
+
   // Val av format och tid summerat över alla kurser
   const val = {};
   Object.entries(sum).filter(([p]) => p.startsWith('val/')).forEach(([p, c]) => {
