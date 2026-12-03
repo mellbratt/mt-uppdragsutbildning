@@ -19,7 +19,7 @@ malgrupper:
   - Offentlig sektor
   - Idéburen sektor
   - Företag
-format: Hybrid                  # Campus | Distans | Hybrid
+format: Hybrid                  # förvalt format: Distans | Hybrid | På campus
 omfattning:
   hp: 3                         # ta bort raden om kursen ges utan högskolepoäng
   timmar: 80                    # total studietid (1,5 hp ≈ 40 timmar)
@@ -37,9 +37,14 @@ omgang:
     - 2027-01-19
     - 2027-01-26
     - 2027-02-09
-  tid: tisdagar 9.00–11.30      # veckodag + klockslag
-  plats: Campus Flemingsberg
+  tid: tisdagar 9.00–11.30      # dagtid: veckodag + klockslag
+  plats: Campus Flemingsberg    # var campusträffarna hålls
   platser: 20
+kvall:                          # kvällstid
+  tid: tisdagar 17.30–20.00
+  # traffar:                    # bara om kvällsdatumen skiljer sig från dagtid,
+  #   - 2027-01-19              # t.ex. fler och kortare träffar för heldagskurser
+# val_format: [Distans, Hybrid] # bara om kursen INTE ska gå att välja i alla format
 
 # --- Säljblocket överst på kurssidan --------------------------------------
 efter_kursen:                   # "Efter kursen kan du …" – en mening per punkt, stor bokstav

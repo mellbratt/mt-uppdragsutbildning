@@ -5,6 +5,10 @@
   if (!form) return;
   const errors = document.getElementById('fel');
   const thanks = document.getElementById('tack');
+  const slug = form.dataset.slug;
+
+  // Statistik: att någon börjat fylla i formuläret
+  form.addEventListener('input', () => window.spara(`bokning/paborjad/${slug}`), { once: true });
 
   const labelFor = (el) => {
     const l = form.querySelector(`label[for="${el.id}"]`) || el.closest('label');
@@ -31,6 +35,7 @@
     clear();
     const bad = [...form.elements].filter((el) => el.willValidate && !el.checkValidity());
     if (!bad.length) return true;
+    window.spara(`bokning/fel/${slug}`);
     const items = bad.map((el) => {
       const msg = message(el);
       el.setAttribute('aria-invalid', 'true');
@@ -74,6 +79,8 @@
     e.preventDefault();
     if (!validate()) return;
     const data = collect();
+    window.spara(`bokning/skickad/${slug}/${data.format}/${data.tid}`);
+    if (data.sektor) window.spara(`bokning/sektor/${data.sektor}`);
     const endpoint = form.dataset.endpoint;
     if (endpoint) {
       try {

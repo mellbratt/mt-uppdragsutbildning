@@ -12,6 +12,13 @@ kontakt: anders.mellbratt@sh.se
 url: https://mellbratt.github.io/mt-uppdragsutbildning
 # Dit skickas bokningsformuläret (POST med JSON). Tomt = formuläret öppnar ett mejl till kontaktadressen.
 bokning_endpoint: ''
+# Statistik över besök och klick (GoatCounter, utan kakor). Tomt = ingen statistik.
+goatcounter: https://uppdragsutbildning.goatcounter.com/count
+# Format som alla kurser kan väljas i, med en kort förklaring. En kurs kan begränsa med val_format.
+format_val:
+  Distans: Alla träffar digitalt via Zoom.
+  Hybrid: Första och sista träffen på campus, övriga digitalt.
+  På campus: Alla träffar på campus i Flemingsberg.
 sidfot: Uppdragsutbildningar från Medieteknik vid Södertörns högskola, Alfred Nobels allé 7, Flemingsberg.
 # "Det här ingår" – förmåner för den som köper en uppdragsutbildning.
 # Förmånerna gäller i ett år efter kursen och ingår i priset (full kostnadstäckning).

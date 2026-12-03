@@ -77,6 +77,8 @@ const layout = ({ title, desc, body, depth = 0, current = 'kurser', crumbs = [] 
 <link rel="preload" href="${base}assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}${asset('tokens.css')}">
 <link rel="stylesheet" href="${base}${asset('style.css')}">
+${site.goatcounter ? `<script>window.spara=function(p){var g=function(){var gc=window.goatcounter;if(gc&&gc.count)gc.count({path:p,title:p,event:true})};if(window.goatcounter&&window.goatcounter.count)g();else window.addEventListener('load',g)}</script>
+<script data-goatcounter="${esc(site.goatcounter)}" async src="https://gc.zgo.at/count.js"></script>` : '<script>window.spara=function(){}</script>'}
 </head>
 <body>
 <a class="visually-hidden" href="#main">Gå till innehåll</a>
@@ -114,7 +116,8 @@ ${body}
     </div>
     <div>
       <p>Frågor om kurserna och bokning:</p>
-      <p><a href="mailto:${esc(site.kontakt)}">${esc(site.kontakt)}</a></p>
+      <p><a href="mailto:${esc(site.kontakt)}" data-goatcounter-click="kontakt-mejl">${esc(site.kontakt)}</a></p>
+      ${site.goatcounter ? '<p class="small">Vi räknar besök och klick för att förstå vilka kurser som efterfrågas. Det sker anonymt, utan kakor och utan personuppgifter.</p>' : ''}
     </div>
   </div>
 </footer>
@@ -122,15 +125,49 @@ ${body}
 </html>`;
 };
 
+const traffar = (c) => (c.omgang && c.omgang.traffar) || [];
+
+// ---------- Val av format och tid ----------
+// Alla kurser kan ges på distans, som hybrid eller på campus, dagtid eller kvällstid.
+// Datum och klockslag för dagtid står i omgang, för kvällstid i kvall. Utan kvall.traffar gäller samma datum.
+const FORMAT = Object.keys(site.format_val || { Distans: '', Hybrid: '', 'På campus': '' });
+const formatVal = (c) => c.val_format || FORMAT;
+const defFormat = (c) => { const f = c.format === 'Campus' ? 'På campus' : c.format; return formatVal(c).includes(f) ? f : formatVal(c)[0]; };
+const tider = (c) => (c.omgang ? [{ namn: 'Dagtid', tid: c.omgang.tid, traffar: traffar(c) }].concat(c.kvall ? [{ namn: 'Kvällstid', tid: c.kvall.tid, traffar: c.kvall.traffar || traffar(c) }] : []) : []);
+const vkey = (f, t) => `${f === '*' ? '*' : slugify(f)}|${t === '*' ? '*' : slugify(t.namn || t)}`;
+// Var träffen hålls: hybrid har första och sista träffen på campus (vid två träffar bara den första).
+const where = (f, i, n) => (f === 'Distans' ? 'Digitalt' : f === 'På campus' ? 'Campus' : i === 0 || (n > 2 && i === n - 1) ? 'Campus' : 'Digitalt');
+const platsText = (c, f) => (f === 'Distans' ? 'Digitalt via Zoom' : f === 'På campus' ? c.omgang.plats : `${c.omgang.plats} och digitalt`);
+// Ett block per kombination av format och tid. Skriptet val.js visar det block som matchar valet.
+const variant = (key, isDef, html) => `<div data-variant="${key}"${isDef ? '' : ' hidden'}>${html}</div>`;
+const perVariant = (c, fn) => formatVal(c).flatMap((f) => tider(c).map((t, ti) => variant(vkey(f, t), f === defFormat(c) && ti === 0, fn(f, t)))).join('');
+const perTid = (c, fn) => tider(c).map((t, ti) => variant(vkey('*', t), ti === 0, fn(t))).join('');
+const inline = (html) => html.replace(/<div data-variant="([^"]+)"( hidden)?>/g, '<span data-variant="$1"$2>').replace(/<\/div>/g, '</span>');
+const valRadios = (c, compact) => `
+      <fieldset class="seg">
+        <legend>Format</legend>
+        <div class="seg__opts">${formatVal(c).map((f) => `
+          <label class="seg__opt"><input type="radio" name="format" value="${esc(f)}"${f === defFormat(c) ? ' checked' : ''}>
+            <span><strong>${esc(f)}</strong>${compact ? '' : `<small>${esc((site.format_val || {})[f] || '')}</small>`}</span></label>`).join('')}
+        </div>
+      </fieldset>
+      <fieldset class="seg">
+        <legend>Tid</legend>
+        <div class="seg__opts">${tider(c).map((t, i) => `
+          <label class="seg__opt"><input type="radio" name="tid" value="${t.namn}" data-start="${esc(fmtDate(t.traffar[0]))}"${i === 0 ? ' checked' : ''}>
+            <span><strong>${t.namn}</strong><small>${t.traffar.length} träffar, ${esc(t.tid)}</small></span></label>`).join('')}
+        </div>
+      </fieldset>`;
+
 // ---------- Startsida: sök och träfflista ----------
 const row = (c) => `
 <li class="row" data-slug="${esc(c.slug)}">
   <div class="row__name">
-    <a href="kurser/${esc(c.slug)}/">${esc(c.titel)}</a>
+    <a href="kurser/${esc(c.slug)}/" data-kurslank>${esc(c.titel)}</a>
     ${c.undertitel ? `<span class="row__sub">${esc(c.undertitel)}</span>` : ''}
   </div>
   <div class="row__cell"><span class="row__label">Omfattning</span>${esc(hp(c))}${c.omfattning && c.omfattning.upplagg ? `<small>${esc(c.omfattning.upplagg)}</small>` : ''}</div>
-  <div class="row__cell"><span class="row__label">Format</span>${esc(c.format || '–')}</div>
+  <div class="row__cell"><span class="row__label">Format</span>${c.omgang ? `${formatVal(c).length === FORMAT.length ? 'Alla format' : esc(formatVal(c).join(', '))}<small>${tider(c).map((t) => t.namn).join(' eller ')}</small>` : esc(c.format || '–')}</div>
   <div class="row__cell"><span class="row__label">Start</span>${c.omgang ? `${esc(fmtDate(c.omgang.start, { day: 'numeric', month: 'short', year: 'numeric' }))}<small>Sista anmälan ${esc(fmtDate(c.omgang.sista_anmalan, { day: 'numeric', month: 'short' }))}</small>` : `<span><span class="status">${esc(statusLabel[c.status] || c.status)}</span></span>`}</div>
 </li>`;
 
@@ -191,7 +228,7 @@ ${courses.map(row).join('\n')}
 </div>
 
 <script id="data" type="application/json">${JSON.stringify(courses.map((c) => ({
-    slug: c.slug, amnen: c.amnen || [], malgrupper: c.malgrupper || [], format: c.format ? [c.format] : [],
+    slug: c.slug, amnen: c.amnen || [], malgrupper: c.malgrupper || [], format: c.omgang ? formatVal(c) : [], tid: tider(c).map((t) => t.namn),
     hp: [c.omfattning && c.omfattning.hp ? 'Med högskolepoäng' : 'Utan högskolepoäng'],
     text: [c.titel, c.undertitel, c.sammanfattning, (c.amnen || []).join(' '), (c.nyckelord || []).join(' '), c.text].join(' ').toLowerCase(),
   }))).replace(/</g, '\\u003c')}</script>
@@ -203,10 +240,8 @@ const fact = (k, v) => (v ? `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>` : '');
 const tags = (list) => `<span class="taglist">${(list || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</span>`;
 const pdfName = (c) => `underlag-${c.slug}.pdf`;
 const underlagHref = (c) => (CHROME ? pdfName(c) : 'underlag/');
-const traffar = (c) => (c.omgang && c.omgang.traffar) || [];
-
-const datumLista = (c) => `<ol class="dates">${traffar(c).map((d, i) => `
-      <li><span class="dates__n">${i + 1}</span><span><strong>${esc(cap(fmtDate(d, { weekday: 'long', day: 'numeric', month: 'long' })))}</strong> ${esc(klockslag(c.omgang.tid))}</span></li>`).join('')}
+const datumLista = (c, f, t) => `<ol class="dates">${t.traffar.map((d, i, all) => `
+      <li><span class="dates__n">${i + 1}</span><span><strong>${esc(cap(fmtDate(d, { weekday: 'long', day: 'numeric', month: 'long' })))}</strong> ${esc(klockslag(t.tid))} <span class="dates__where">${where(f, i, all.length)}</span></span></li>`).join('')}
     </ol>`;
 
 const saljblock = (c) => `
@@ -215,12 +250,16 @@ const saljblock = (c) => `
     ${(c.passar || []).length ? `<h2>Kursen passar dig som</h2>
     <ul>${c.passar.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
     ${c.tidsatgang ? `<h2>Så mycket tid tar det</h2><p>${esc(c.tidsatgang)}</p>` : ''}
-    ${c.omgang ? `<h2>Kursdatum vårterminen ${c.omgang.start.getUTCFullYear()}</h2>
-    ${datumLista(c)}
-    <p class="muted">${esc(c.omgang.plats)}. Sista anmälningsdag är ${esc(fmtDate(c.omgang.sista_anmalan))}.</p>` : ''}
+    ${c.omgang ? `<h2>Välj upplägg</h2>
+    <p>Innehållet är detsamma oavsett om du läser på distans, hybrid eller på campus, dagtid eller kvällstid.</p>
+    <div class="val" data-val="${esc(c.slug)}">${valRadios(c)}
+    </div>
+    <h3>Kursdatum vårterminen ${c.omgang.start.getUTCFullYear()}</h3>
+    ${perVariant(c, (f, t) => `${datumLista(c, f, t)}
+    <p class="muted">${esc(platsText(c, f))}. Sista anmälningsdag är ${esc(fmtDate(c.omgang.sista_anmalan))}.</p>`)}` : ''}
     <div class="cta-row">
-      <a class="btn btn--yellow" href="boka/">Boka plats</a>
-      <a class="btn btn--outline" href="${underlagHref(c)}" download>Underlag till din chef (PDF)</a>
+      <a class="btn btn--yellow" href="boka/" data-boka data-goatcounter-click="boka-knapp/${esc(c.slug)}">Boka plats</a>
+      <a class="btn btn--outline" href="${underlagHref(c)}" download data-goatcounter-click="pdf/${esc(c.slug)}">Underlag till din chef (PDF)</a>
     </div>`;
 
 const coursePage = (c) => layout({
@@ -232,7 +271,7 @@ const coursePage = (c) => layout({
 <section class="band course-band">
   <div class="wrap">
     <div>
-      <span class="status">${c.omgang ? `Start ${esc(fmtDate(c.omgang.start))}` : esc(statusLabel[c.status] || c.status)}</span>
+      <span class="status">${c.omgang ? inline(perTid(c, (t) => `Start ${esc(fmtDate(t.traffar[0]))}`)) : esc(statusLabel[c.status] || c.status)}</span>
       <h1>${esc(c.titel)}</h1>
       ${c.undertitel ? `<p class="undertitel">${esc(c.undertitel)}</p>` : ''}
     </div>
@@ -250,8 +289,8 @@ const coursePage = (c) => layout({
   <aside class="factbox" aria-labelledby="fakta">
     <h2 id="fakta">Snabbfakta</h2>
     <dl>
-      ${c.omgang ? fact('Start', `${esc(fmtDate(c.omgang.start))}<br><span class="note-inline">${traffar(c).length} träffar, ${esc(c.omgang.tid)}</span>`) : ''}
-      ${c.omgang ? fact('Plats', esc(c.omgang.plats)) : ''}
+      ${c.omgang ? fact('Start', inline(perTid(c, (t) => `${esc(fmtDate(t.traffar[0]))}<br><span class="note-inline">${t.traffar.length} träffar, ${esc(t.tid)}</span>`))) : ''}
+      ${c.omgang ? fact('Upplägg', `${esc(formatVal(c).join(', ').toLowerCase().replace(/^./, (x) => x.toUpperCase()).replace(/, ([^,]+)$/, ' eller $1'))}<br><span class="note-inline">${tider(c).map((t) => t.namn.toLowerCase()).join(' eller ').replace(/^./, (x) => x.toUpperCase())}</span>`) : ''}
       ${fact('Omfattning', esc(hp(c)) + (c.omfattning && c.omfattning.upplagg ? ` · ${esc(c.omfattning.upplagg)}` : ''))}
       ${fact('Studietid', c.omfattning && c.omfattning.timmar ? `ca ${esc(c.omfattning.timmar)} timmar` : '')}
       ${fact('Pris', `${esc(kr(c.pris))} per deltagare<br><span class="note-inline">${c.omfattning && c.omfattning.hp ? 'Kursmaterial och examination ingår.' : 'Kursmaterial och kursintyg ingår.'}</span>`)}
@@ -259,11 +298,12 @@ const coursePage = (c) => layout({
       ${fact('Målgrupp', tags(c.malgrupper))}
       ${(site.ingar || []).length ? fact('Det här ingår', `<ul class="factbox__list">${site.ingar.map((f) => `<li>${esc(f.rubrik)}</li>`).join('')}</ul>${c.natverk ? `<span class="note-inline">Ert fokus i nätverket: ${esc(c.natverk)}</span>` : ''}<br><a class="factbox__link" href="../../#ingar">Läs mer om förmånerna</a>`) : ''}
     </dl>
-    <a class="btn btn--yellow btn--block" href="boka/">Boka plats</a>
-    <a class="btn btn--outline-light btn--block" href="${underlagHref(c)}" download>Underlag till din chef (PDF)</a>
+    <a class="btn btn--yellow btn--block" href="boka/" data-boka data-goatcounter-click="boka-knapp/${esc(c.slug)}">Boka plats</a>
+    <a class="btn btn--outline-light btn--block" href="${underlagHref(c)}" download data-goatcounter-click="pdf/${esc(c.slug)}">Underlag till din chef (PDF)</a>
     <p class="note">Bokningen görs av din arbetsgivare, och fakturan skickas till organisationen. Du kan avboka utan kostnad fram till sista anmälningsdag.</p>
   </aside>
-</div>`,
+</div>
+${c.omgang ? `<script src="../../${asset('val.js')}"></script>` : ''}`,
 });
 
 // ---------- Bokningssida ----------
@@ -278,21 +318,23 @@ const bookingPage = (c) => layout({
   body: `
 <section class="band course-band">
   <div class="wrap"><div>
-    <span class="status">Start ${esc(fmtDate(c.omgang.start))}</span>
+    <span class="status">${inline(perTid(c, (t) => `Start ${esc(fmtDate(t.traffar[0]))}`))}</span>
     <h1>Boka plats</h1>
     <p class="undertitel">${esc(c.titel)}</p>
   </div></div>
 </section>
 <div class="wrap course-grid">
   <div>
-    <form class="form" id="boka" novalidate data-kurs="${esc(c.titel)}" data-start="${esc(fmtDate(c.omgang.start))}" data-endpoint="${esc(site.bokning_endpoint || '')}" data-kontakt="${esc(site.kontakt)}">
+    <form class="form" id="boka" novalidate data-kurs="${esc(c.titel)}" data-slug="${esc(c.slug)}" data-start="${esc(fmtDate(c.omgang.start))}" data-endpoint="${esc(site.bokning_endpoint || '')}" data-kontakt="${esc(site.kontakt)}">
       <p class="lead">Fyll i uppgifterna nedan. Vi bekräftar bokningen inom två arbetsdagar och skickar fakturan till organisationen när kursen har börjat. Fält märkta * är obligatoriska.</p>
       <div class="form__errors" id="fel" tabindex="-1" hidden></div>
 
       <fieldset>
         <legend>Kursomgång</legend>
-        <label class="choice"><input type="radio" name="omgang" value="${esc(fmtDate(c.omgang.start))}" checked required>
-          <span><strong>Vårterminen ${c.omgang.start.getUTCFullYear()}</strong>, start ${esc(fmtDate(c.omgang.start))}<br><span class="muted">${traffar(c).length} träffar, ${esc(c.omgang.tid)} · ${esc(c.omgang.plats)}</span></span></label>
+        <input type="hidden" name="omgang" value="Vårterminen ${c.omgang.start.getUTCFullYear()}">
+        <div class="val" data-val="${esc(c.slug)}">${valRadios(c, true)}
+        </div>
+        ${perVariant(c, (f, t) => `<p class="muted">Vårterminen ${c.omgang.start.getUTCFullYear()}, start ${esc(fmtDate(t.traffar[0]))}. ${t.traffar.length} träffar, ${esc(t.tid)}. ${esc(platsText(c, f))}.</p>`)}
         ${c.omfattning && c.omfattning.hp ? `<p class="field__label">Vill du ha högskolepoäng? *</p>
         <label class="choice"><input type="radio" name="variant" value="Med examination (${esc(hp(c))})" checked> <span>Ja, med examination (${esc(hp(c))})<br><span class="muted">Kräver grundläggande behörighet. Vi hjälper dig att registrera dig.</span></span></label>
         <label class="choice"><input type="radio" name="variant" value="Utan examination"> <span>Nej, utan examination</span></label>` : ''}
@@ -342,21 +384,21 @@ const bookingPage = (c) => layout({
     </form>
     <div class="confirm" id="tack" tabindex="-1" hidden>
       <h2>Tack för din bokning!</h2>
-      <p>Vi har tagit emot din bokning av <strong>${esc(c.titel)}</strong> med start ${esc(fmtDate(c.omgang.start))}. En bekräftelse skickas till <strong data-fill="epost"></strong> inom två arbetsdagar.</p>
+      <p>Vi har tagit emot din bokning av <strong>${esc(c.titel)}</strong> med start <span data-fill="start"></span> (<span data-fill="format"></span>, <span data-fill="tid"></span>). En bekräftelse skickas till <strong data-fill="epost"></strong> inom två arbetsdagar.</p>
       <p><a href="../">Tillbaka till kursen</a></p>
     </div>
   </div>
   <aside class="factbox" aria-labelledby="fakta">
     <h2 id="fakta">${esc(c.titel)}</h2>
     <dl>
-      ${fact('Kursdatum', traffar(c).map((d) => esc(fmtDate(d, { day: 'numeric', month: 'short' }))).join(', ') + `<br><span class="note-inline">${esc(c.omgang.tid)}</span>`)}
-      ${fact('Plats', esc(c.omgang.plats))}
+      ${fact('Kursdatum', inline(perVariant(c, (f, t) => t.traffar.map((d, i, all) => `${esc(fmtDate(d, { day: 'numeric', month: 'short' }))}${f === 'Hybrid' ? ` (${where(f, i, all.length).toLowerCase()})` : ''}`).join(', ') + `<br><span class="note-inline">${esc(t.tid)} · ${esc(platsText(c, f))}</span>`)))}
       ${fact('Pris', `${esc(kr(c.pris))} per deltagare`)}
       ${fact('Sista anmälan', esc(fmtDate(c.omgang.sista_anmalan)))}
     </dl>
     <a class="btn btn--outline-light btn--block" href="../${underlagHref(c)}" download>Underlag till din chef (PDF)</a>
   </aside>
 </div>
+<script src="../../../${asset('val.js')}"></script>
 <script src="../../../${asset('boka.js')}"></script>`,
 });
 
@@ -383,8 +425,8 @@ const underlagPage = (c) => `<!doctype html>
   </div>
   <aside class="u-facts">
     <dl>
-      ${c.omgang ? `<dt>Kursdatum</dt><dd>${traffar(c).map((d) => esc(fmtDate(d, { weekday: 'short', day: 'numeric', month: 'short' }))).join('<br>')}<br>${esc(klockslag(c.omgang.tid))}</dd>` : ''}
-      ${c.omgang ? `<dt>Plats</dt><dd>${esc(c.omgang.plats)}</dd>` : ''}
+      ${c.omgang ? `<dt>Kursdatum dagtid</dt><dd>${traffar(c).map((d) => esc(fmtDate(d, { weekday: 'short', day: 'numeric', month: 'short' }))).join('<br>')}<br>${esc(klockslag(c.omgang.tid))}</dd>` : ''}
+      ${c.omgang ? `<dt>Upplägg</dt><dd>${esc(formatVal(c).join(', ').toLowerCase().replace(/, ([^,]+)$/, ' eller $1').replace(/^./, (x) => x.toUpperCase()))}.${c.kvall ? ` Går även på kvällstid: ${esc(klockslag(c.kvall.tid))}, ${(c.kvall.traffar || traffar(c)).length} träffar.` : ''}</dd>` : ''}
       ${c.franvaro ? `<dt>Tid från arbetet</dt><dd>${esc(c.franvaro)}</dd>` : ''}
       <dt>Omfattning</dt><dd>${esc(hp(c))}${c.omfattning && c.omfattning.timmar ? `, ca ${esc(c.omfattning.timmar)} timmars studier` : ''}</dd>
       <dt>Pris</dt><dd><strong>${esc(kr(c.pris))}</strong> per deltagare, inklusive kursmaterial och ${c.omfattning && c.omfattning.hp ? 'examination' : 'kursintyg'}</dd>

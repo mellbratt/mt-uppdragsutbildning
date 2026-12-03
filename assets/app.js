@@ -15,6 +15,7 @@
     { key: 'amnen', label: 'Ämne' },
     { key: 'malgrupper', label: 'Målgrupp' },
     { key: 'format', label: 'Format' },
+    { key: 'tid', label: 'Tid' },
     { key: 'hp', label: 'Högskolepoäng' },
   ];
   const state = Object.fromEntries(groups.map((g) => [g.key, new Set()]));
@@ -47,6 +48,7 @@
       input.checked = state[g.key].has(v);
       input.addEventListener('change', () => {
         input.checked ? state[g.key].add(v) : state[g.key].delete(v);
+        if (input.checked) window.spara(`filter/${g.label}/${v}`);
         update();
       });
       panel.appendChild(label);
@@ -125,7 +127,24 @@
     if (q.value) p.set('q', q.value);
     groups.forEach((g) => state[g.key].forEach((v) => p.append(g.key, v)));
     history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+
+    // Ett valt format eller en vald tid följer med till kurssidan och är förvalt där
+    const slugify = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const val = new URLSearchParams();
+    ['format', 'tid'].forEach((k) => { if (state[k].size === 1) val.set(k, slugify([...state[k]][0])); });
+    document.querySelectorAll('a[data-kurslank]').forEach((a) => { a.href = a.getAttribute('href').split('?')[0] + (val.toString() ? `?${val}` : ''); });
   }
+
+  // Statistik: sökord räknas när användaren har slutat skriva en stund
+  let sokTimer;
+  let senast = '';
+  q.addEventListener('input', () => {
+    clearTimeout(sokTimer);
+    sokTimer = setTimeout(() => {
+      const term = q.value.trim().toLowerCase();
+      if (term.length >= 3 && term !== senast) { senast = term; window.spara(`sok/${term}`); }
+    }, 1500);
+  });
 
   q.addEventListener('input', update);
   form.addEventListener('submit', (e) => {

@@ -34,6 +34,14 @@ Varje kurs med `omgang` får:
 - en bokningssida, `/kurser/<slug>/boka/`. Formuläret skickas som JSON till `bokning_endpoint` i `site.yml`, och om den är tom öppnas ett ifyllt mejl till kontaktadressen.
 - ett underlag till chefen, `underlag-<slug>.pdf`, som skrivs ut med Chrome vid bygget. Om Chrome saknas blir underlaget en webbsida. Sökvägen kan anges med `CHROME_PATH`.
 
+Alla kurser kan väljas på distans, som hybrid eller på campus, dagtid eller kvällstid. Formaten och deras förklaringar står i `format_val` i `site.yml`. Kvällstiden står i `kvall` i kursfilen. På kurssidan och i bokningen visar `assets/val.js` datum och plats för valt upplägg, och valet följer med i bokningen.
+
+Besök och klick räknas med GoatCounter, utan kakor (`goatcounter` i `site.yml`). Statistiken finns på https://uppdragsutbildning.goatcounter.com. Händelserna heter:
+- `filter/<grupp>/<värde>` och `sok/<sökord>` i katalogen
+- `val/<kurs>/format/<format>` och `val/<kurs>/tid/<tid>` när någon väljer upplägg
+- `boka-knapp/<kurs>`, `pdf/<kurs>` och `kontakt-mejl`
+- `bokning/paborjad/<kurs>`, `bokning/fel/<kurs>`, `bokning/skickad/<kurs>/<format>/<tid>` och `bokning/sektor/<sektor>`
+
 Sajten ska inte indexeras. Alla sidor har `noindex, nofollow` och `robots.txt` stänger ute sökmotorer.
 
 ## Publicera
