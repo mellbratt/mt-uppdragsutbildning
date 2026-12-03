@@ -173,7 +173,7 @@ ${courses.map(row).join('\n')}
     <p id="empty" class="empty" hidden>Inga kurser matchar din sökning. Ta bort ett filter, eller <a href="mailto:${esc(site.kontakt)}">hör av dig</a> så tar vi fram en utbildning som passar er.</p>
   </section>` : `<section class="list" style="margin-top:var(--space-5)">
     <div class="list__head"><span>Uppdragsutbildningar</span></div>
-    <p class="empty">Kurserna publiceras inom kort. Vi tar fram utbildningar inom AI, tillgänglighet, klarspråk, tjänstedesign, framsyn och podd. Vill du veta mer redan nu? <a href="mailto:${esc(site.kontakt)}">Hör av dig</a>.</p>
+    <p class="empty">Kurserna publiceras inom kort. Vi tar fram utbildningar inom AI, tillgänglighet, klarspråk, tjänstedesign, framsyn, foto och podd. Vill du veta mer redan nu? <a href="mailto:${esc(site.kontakt)}">Hör av dig</a>.</p>
   </section>`}
 
   ${(site.ingar || []).length ? `<section class="perks" id="ingar" aria-labelledby="ingar-rubrik">
