@@ -1,0 +1,965 @@
+[
+  {
+    "titel": "AI för kommunikatörer",
+    "undertitel": "Generativ AI i det dagliga kommunikationsarbetet, med omdöme",
+    "slug": "ai-for-kommunikatorer",
+    "status": "oppen",
+    "sammanfattning": "Använd generativ AI för text, bild, ljud och analys på ett sätt som håller för offentlighetsprincipen, GDPR och organisationens trovärdighet. Kursen ges i korta pass som går att kombinera med jobbet.",
+    "amnen": [
+      "AI",
+      "Kommunikation"
+    ],
+    "malgrupper": [
+      "Offentlig sektor",
+      "Idéburen sektor",
+      "Företag"
+    ],
+    "format": "Distans",
+    "omfattning": {
+      "hp": 3,
+      "timmar": 80,
+      "upplagg": "5 webbinarier à 2,5 h + uppgifter"
+    },
+    "niva": "Grundnivå",
+    "sprak": "Svenska",
+    "pris": 14900,
+    "natverk": "AI i kommunikation",
+    "omgang": {
+      "start": "2027-01-19T00:00:00.000Z",
+      "sista_anmalan": "2026-12-11T00:00:00.000Z",
+      "traffar": [
+        "2027-01-19T00:00:00.000Z",
+        "2027-01-26T00:00:00.000Z",
+        "2027-02-09T00:00:00.000Z",
+        "2027-02-23T00:00:00.000Z",
+        "2027-03-02T00:00:00.000Z"
+      ],
+      "tid": "tisdagar 9.00–11.30",
+      "plats": "Campus Flemingsberg",
+      "platser": 30
+    },
+    "kvall": {
+      "tid": "tisdagar 17.30–20.00"
+    },
+    "tidsatgang": "Ungefär 6 timmar i veckan under sex veckor, varav 2,5 timmar på webbinarium.",
+    "franvaro": "5 förmiddagar, totalt 12,5 timmar. Uppgifterna görs med material från det ordinarie arbetet.",
+    "efter_kursen": [
+      "Skriva, bearbeta och anpassa texter med AI snabbare, utan att tumma på klarspråk och fakta.",
+      "Ta fram bilder, ljud och sammanfattningar med AI och avgöra när resultatet håller.",
+      "Använda AI i omvärldsbevakning och i analys av sociala medier.",
+      "Ta fram riktlinjer för AI i er kommunikation som håller för GDPR, offentlighetsprincipen och AI-förordningen."
+    ],
+    "passar": [
+      "arbetar som kommunikatör, informatör, webbredaktör eller presshandläggare",
+      "har testat ChatGPT eller Copilot men vill arbeta mer systematiskt",
+      "behöver kunna svara när ledningen frågar hur ni ska använda AI"
+    ],
+    "nytta": [
+      "Medarbetaren kan effektivisera textproduktion, omvärldsbevakning och analys med AI.",
+      "Organisationen får ett förslag till arbetssätt och riktlinjer för AI i kommunikationen, framtaget under kursen.",
+      "Lägre risk. Medarbetaren lär sig vad som gäller för GDPR, sekretess, upphovsrätt och AI-förordningen."
+    ],
+    "nyckelord": [
+      "generativ AI",
+      "ChatGPT",
+      "Copilot",
+      "Claude",
+      "promptning",
+      "klarspråk",
+      "bildgenerering",
+      "källkritik",
+      "desinformation",
+      "deepfakes",
+      "AI-policy",
+      "riktlinjer",
+      "sociala medier",
+      "informationssäkerhet"
+    ]
+  },
+  {
+    "titel": "AI för UX",
+    "undertitel": "Generativ AI i designprocessen och design av AI-tjänster",
+    "slug": "ai-for-ux",
+    "status": "oppen",
+    "sammanfattning": "Använd generativ AI på ett ansvarsfullt sätt i användarundersökningar, analys och prototyper. Lär dig också designa tjänster där AI ingår, så att de blir begripliga, pålitliga och följer AI-förordningen.",
+    "amnen": [
+      "AI",
+      "UX och interaktionsdesign"
+    ],
+    "malgrupper": [
+      "Offentlig sektor",
+      "Företag",
+      "Idéburen sektor"
+    ],
+    "format": "Hybrid",
+    "omfattning": {
+      "hp": 3,
+      "timmar": 80,
+      "upplagg": "5 halvdagar + tillämpningsuppgift"
+    },
+    "niva": "Grundnivå",
+    "sprak": "Svenska",
+    "pris": 16900,
+    "natverk": "AI och design",
+    "omgang": {
+      "start": "2027-01-21T00:00:00.000Z",
+      "sista_anmalan": "2026-12-11T00:00:00.000Z",
+      "traffar": [
+        "2027-01-21T00:00:00.000Z",
+        "2027-01-28T00:00:00.000Z",
+        "2027-02-11T00:00:00.000Z",
+        "2027-02-25T00:00:00.000Z",
+        "2027-03-11T00:00:00.000Z"
+      ],
+      "tid": "torsdagar 13.00–16.30",
+      "plats": "Campus Flemingsberg",
+      "platser": 20
+    },
+    "kvall": {
+      "tid": "torsdagar 17.00–20.30"
+    },
+    "tidsatgang": "Ungefär 6 timmar i veckan under sju veckor, inklusive en halvdagsträff varannan vecka.",
+    "franvaro": "5 eftermiddagar. Tillämpningsuppgiften görs på en verklig fråga från verksamheten.",
+    "efter_kursen": [
+      "Använda AI i användarundersökningar, analys och prototyper, och veta var gränserna går.",
+      "Designa tjänster med AI som användarna förstår och litar på.",
+      "Granska AI-tjänster utifrån tillgänglighet, snedvridning (bias) och AI-förordningens krav.",
+      "Leda samtalet om AI i ert utvecklingsteam, med både möjligheter och risker."
+    ],
+    "passar": [
+      "arbetar med UX, tjänstedesign, produktägarskap eller digital utveckling",
+      "har erfarenhet av designarbete och vill förstå vad AI förändrar",
+      "ska ta fram eller beställa tjänster där AI ingår"
+    ],
+    "nytta": [
+      "Snabbare designarbete. Medarbetaren kan använda AI i analys och prototyper på ett säkert sätt.",
+      "En bättre beställare. Medarbetaren kan ställa krav på AI-tjänster och leverantörer.",
+      "Tillämpningsuppgiften görs på en verklig fråga från er verksamhet."
+    ],
+    "nyckelord": [
+      "generativ AI",
+      "ChatGPT",
+      "Claude",
+      "Copilot",
+      "prototyping",
+      "användarforskning",
+      "human-AI interaction",
+      "AI Act",
+      "AI-förordningen",
+      "etik",
+      "bias",
+      "promptdesign",
+      "LLM"
+    ]
+  },
+  {
+    "titel": "AI i idéburen sektor",
+    "undertitel": "Kom igång med generativ AI i föreningen eller organisationen",
+    "slug": "ai-i-ideburen-sektor",
+    "status": "oppen",
+    "sammanfattning": "En kort och praktisk kurs för idéburna organisationer som vill använda generativ AI i kommunikation, administration och insamling, med omdöme och utan stora investeringar. Tre träffar, dagtid eller kväll.",
+    "amnen": [
+      "AI",
+      "Innovation och verksamhetsutveckling"
+    ],
+    "malgrupper": [
+      "Idéburen sektor"
+    ],
+    "format": "Distans",
+    "omfattning": {
+      "timmar": 15,
+      "upplagg": "3 träffar"
+    },
+    "niva": "Ingen förkunskap krävs",
+    "sprak": "Svenska",
+    "pris": 5900,
+    "natverk": "AI i idéburen sektor",
+    "omgang": {
+      "start": "2027-01-29T00:00:00.000Z",
+      "sista_anmalan": "2027-01-15T00:00:00.000Z",
+      "traffar": [
+        "2027-01-29T00:00:00.000Z",
+        "2027-02-12T00:00:00.000Z",
+        "2027-02-26T00:00:00.000Z"
+      ],
+      "tid": "fredagar 9.00–12.00",
+      "plats": "Campus Flemingsberg",
+      "platser": 40
+    },
+    "kvall": {
+      "tid": "tisdagar 18.00–21.00",
+      "traffar": [
+        "2027-01-26T00:00:00.000Z",
+        "2027-02-09T00:00:00.000Z",
+        "2027-02-23T00:00:00.000Z"
+      ]
+    },
+    "tidsatgang": "Tre förmiddagar under fyra veckor, och ungefär en timme i veckan med små övningar mellan träffarna.",
+    "franvaro": "3 förmiddagar, totalt 9 timmar.",
+    "efter_kursen": [
+      "Använda generativ AI för texter, ansökningar, protokoll och inlägg i sociala medier.",
+      "Välja verktyg som passar en liten organisation och dess budget.",
+      "Hantera medlemmars och givares uppgifter säkert när ni använder AI.",
+      "Ta fram enkla riktlinjer för AI i er organisation."
+    ],
+    "passar": [
+      "arbetar eller är förtroendevald i en förening, ett trossamfund, en stiftelse eller ett socialt företag",
+      "vill spara tid i administration och kommunikation",
+      "vill veta vad som är lämpligt och säkert innan ni börjar använda AI"
+    ],
+    "nytta": [
+      "Mer tid till kärnverksamheten när administration och kommunikation går snabbare.",
+      "Organisationen får ett utkast till riktlinjer för AI, framtaget under kursen.",
+      "Kursen kan finansieras med kompetensstöd från Trygghetsrådet TRS."
+    ],
+    "nyckelord": [
+      "generativ AI",
+      "ideell sektor",
+      "föreningar",
+      "civilsamhälle",
+      "ChatGPT",
+      "Copilot",
+      "insamling",
+      "ansökningar",
+      "medlemsregister",
+      "GDPR",
+      "riktlinjer",
+      "TRS"
+    ]
+  },
+  {
+    "titel": "Digital tillgänglighet i praktiken",
+    "undertitel": "Webb, dokument och e-tjänster som alla kan använda",
+    "slug": "digital-tillganglighet",
+    "status": "oppen",
+    "sammanfattning": "Lär dig granska och förbättra tillgängligheten i webbplatser, dokument och e-tjänster, och förstå vad DOS-lagen och tillgänglighetslagen kräver av er organisation. Kursen bygger på WCAG och EN 301 549 och utgår från ert eget material.",
+    "amnen": [
+      "Tillgänglighet",
+      "UX och interaktionsdesign"
+    ],
+    "malgrupper": [
+      "Offentlig sektor",
+      "Idéburen sektor",
+      "Företag"
+    ],
+    "format": "Hybrid",
+    "omfattning": {
+      "hp": 3,
+      "timmar": 80,
+      "upplagg": "4 halvdagar + granskning av egen tjänst"
+    },
+    "niva": "Grundnivå",
+    "sprak": "Svenska",
+    "pris": 14900,
+    "natverk": "Digital tillgänglighet",
+    "omgang": {
+      "start": "2027-02-03T00:00:00.000Z",
+      "sista_anmalan": "2027-01-15T00:00:00.000Z",
+      "traffar": [
+        "2027-02-03T00:00:00.000Z",
+        "2027-02-17T00:00:00.000Z",
+        "2027-03-03T00:00:00.000Z",
+        "2027-03-17T00:00:00.000Z"
+      ],
+      "tid": "onsdagar 13.00–16.00",
+      "plats": "Campus Flemingsberg",
+      "platser": 24
+    },
+    "kvall": {
+      "tid": "onsdagar 17.30–20.30"
+    },
+    "tidsatgang": "Ungefär 6 timmar i veckan under sju veckor, inklusive en halvdagsträff varannan vecka.",
+    "franvaro": "4 eftermiddagar. Granskningen görs på en webbplats, ett dokument eller en e-tjänst från den egna verksamheten.",
+    "efter_kursen": [
+      "Granska en webbplats, ett dokument eller en e-tjänst mot WCAG och hitta de viktigaste bristerna.",
+      "Testa med skärmläsare, tangentbord och förstoring, och förstå hur olika användare upplever tjänsten.",
+      "Skriva en tillgänglighetsredogörelse och prioritera åtgärder som gör störst skillnad.",
+      "Ställa krav på tillgänglighet vid upphandling och i beställningar till leverantörer."
+    ],
+    "passar": [
+      "arbetar som webbredaktör, kommunikatör, UX-designer eller digitaliseringsstrateg",
+      "ansvarar för en webbplats, e-tjänst eller dokument som många ska kunna använda",
+      "behöver förstå vad lagen kräver och hur ni kommer dit"
+    ],
+    "nytta": [
+      "Organisationen får en granskning av en egen tjänst med en prioriterad åtgärdslista.",
+      "Lägre risk. Medarbetaren kan bedöma om ni följer DOS-lagen och tillgänglighetslagen.",
+      "Bättre beställningar. Medarbetaren kan ställa krav på tillgänglighet mot leverantörer."
+    ],
+    "nyckelord": [
+      "WCAG",
+      "WCAG 2.2",
+      "EN 301 549",
+      "DOS-lagen",
+      "tillgänglighetslagen",
+      "European Accessibility Act",
+      "skärmläsare",
+      "tillgänglighetsredogörelse",
+      "PDF",
+      "universell design",
+      "DIGG",
+      "upphandling",
+      "kontrast"
+    ]
+  },
+  {
+    "titel": "Fotografi och bildberättande",
+    "undertitel": "Ta bilder som berättar om er verksamhet, på webben och i sociala medier",
+    "slug": "fotografi-for-kommunikatorer",
+    "status": "oppen",
+    "sammanfattning": "En praktisk fotokurs med studiodagar på campus. Du fotograferar porträtt, miljöer och händelser i din egen verksamhet, lär dig ta proffsiga bilder till era sociala medier och bygger en bildserie som organisationen kan använda direkt. Mobilen räcker, och kameror finns att låna.",
+    "amnen": [
+      "Foto och bild",
+      "Kommunikation"
+    ],
+    "malgrupper": [
+      "Offentlig sektor",
+      "Idéburen sektor",
+      "Företag"
+    ],
+    "format": "På campus",
+    "omfattning": {
+      "hp": 3,
+      "timmar": 80,
+      "upplagg": "4 heldagar i studio + bilduppdrag"
+    },
+    "niva": "Grundnivå",
+    "sprak": "Svenska",
+    "pris": 16900,
+    "natverk": "Bild och visuell kommunikation",
+    "omgang": {
+      "start": "2027-02-11T00:00:00.000Z",
+      "sista_anmalan": "2027-01-15T00:00:00.000Z",
+      "traffar": [
+        "2027-02-11T00:00:00.000Z",
+        "2027-02-25T00:00:00.000Z",
+        "2027-03-11T00:00:00.000Z",
+        "2027-03-25T00:00:00.000Z"
+      ],
+      "tid": "torsdagar 9.00–15.00",
+      "plats": "Campus Flemingsberg, fotostudion",
+      "platser": 16
+    },
+    "kvall": {
+      "tid": "torsdagar 17.30–20.30",
+      "traffar": [
+        "2027-02-11T00:00:00.000Z",
+        "2027-02-18T00:00:00.000Z",
+        "2027-02-25T00:00:00.000Z",
+        "2027-03-04T00:00:00.000Z",
+        "2027-03-11T00:00:00.000Z",
+        "2027-03-18T00:00:00.000Z",
+        "2027-04-01T00:00:00.000Z",
+        "2027-04-08T00:00:00.000Z"
+      ]
+    },
+    "tidsatgang": "Fyra heldagar med två veckor emellan, och ungefär fyra timmar i veckan för bilduppdraget mellan träffarna.",
+    "franvaro": "4 heldagar. Bilduppdraget fotograferas i den egna verksamheten, ofta på arbetstid.",
+    "efter_kursen": [
+      "Ta porträtt, miljöbilder och reportagebilder som håller för webb, trycksaker och sociala medier.",
+      "Ta proffsiga bilder till ditt företags eller din organisations sociala medier, utan att anlita fotograf.",
+      "Använda ljus, komposition och bildutsnitt medvetet, med mobil eller kamera.",
+      "Planera och genomföra en fotografering, från bildbehov till färdigt urval.",
+      "Redigera i mobilen, välja ut och leverera bilder med rätt bildtexter och alt-texter.",
+      "Veta vad som gäller för samtycke, upphovsrätt och AI-genererade eller manipulerade bilder."
+    ],
+    "passar": [
+      "arbetar med kommunikation, webb eller sociala medier och fotograferar själv",
+      "vill att era inlägg i sociala medier ska se bättre ut och få fler att stanna upp",
+      "vill slippa bildbyråbilder som inte liknar er verksamhet",
+      "vill kunna beställa och bedöma bilder från fotografer"
+    ],
+    "nytta": [
+      "Organisationen får en färdig bildserie från den egna verksamheten, med samtycken och bildtexter.",
+      "Bättre bilder i sociala medier, tagna av en medarbetare som finns på plats i verksamheten.",
+      "Lägre kostnader för bildbyråer och inhyrda fotografer i det vardagliga bildbehovet.",
+      "Lägre risk. Medarbetaren vet vad som gäller för personuppgifter och upphovsrätt i bilder."
+    ],
+    "nyckelord": [
+      "foto",
+      "fotografi",
+      "mobilfoto",
+      "Instagram",
+      "LinkedIn",
+      "Facebook",
+      "stories",
+      "reels",
+      "innehåll för sociala medier",
+      "porträtt",
+      "reportage",
+      "bildberättande",
+      "ljus",
+      "komposition",
+      "bildredigering",
+      "Lightroom",
+      "bildbank",
+      "alt-text",
+      "samtycke",
+      "GDPR",
+      "upphovsrätt",
+      "AI-bilder",
+      "C2PA",
+      "sociala medier"
+    ]
+  },
+  {
+    "titel": "Framsyn och scenarier",
+    "undertitel": "Strategiskt omvärldsarbete för en osäker framtid",
+    "slug": "framsyn",
+    "status": "oppen",
+    "sammanfattning": "Lär dig metoder för omvärldsbevakning, trendanalys, scenarier och spekulativ design. Med dem kan er organisation tänka längre än nästa budgetår och fatta bättre beslut när framtiden är osäker.",
+    "amnen": [
+      "Framsyn",
+      "Innovation och verksamhetsutveckling"
+    ],
+    "malgrupper": [
+      "Offentlig sektor",
+      "Idéburen sektor",
+      "Företag"
+    ],
+    "format": "Hybrid",
+    "omfattning": {
+      "hp": 3,
+      "timmar": 80,
+      "upplagg": "4 heldagar + scenarioprojekt"
+    },
+    "niva": "Grundnivå",
+    "sprak": "Svenska",
+    "pris": 18900,
+    "natverk": "Framsyn och omvärldsanalys",
+    "omgang": {
+      "start": "2027-01-20T00:00:00.000Z",
+      "sista_anmalan": "2026-12-11T00:00:00.000Z",
+      "traffar": [
+        "2027-01-20T00:00:00.000Z",
+        "2027-02-03T00:00:00.000Z",
+        "2027-02-24T00:00:00.000Z",
+        "2027-03-17T00:00:00.000Z"
+      ],
+      "tid": "onsdagar 9.00–16.00",
+      "plats": "Campus Flemingsberg",
+      "platser": 20
+    },
+    "kvall": {
+      "tid": "onsdagar 17.30–20.30",
+      "traffar": [
+        "2027-01-20T00:00:00.000Z",
+        "2027-01-27T00:00:00.000Z",
+        "2027-02-03T00:00:00.000Z",
+        "2027-02-10T00:00:00.000Z",
+        "2027-02-17T00:00:00.000Z",
+        "2027-03-03T00:00:00.000Z",
+        "2027-03-10T00:00:00.000Z",
+        "2027-03-17T00:00:00.000Z"
+      ]
+    },
+    "tidsatgang": "Fyra heldagar under åtta veckor, och ungefär 4 timmar i veckan med scenarioprojektet mellan träffarna.",
+    "franvaro": "4 heldagar. Scenarioprojektet handlar om en strategisk fråga för den egna organisationen.",
+    "efter_kursen": [
+      "Bevaka omvärlden systematiskt och skilja trender från brus.",
+      "Ta fram scenarier om flera möjliga framtider och använda dem i strategi och planering.",
+      "Göra framtidsbilder konkreta med spekulativ design, så att fler kan ta del av dem och diskutera dem.",
+      "Leda workshoppar i framsyn i din egen organisation."
+    ],
+    "passar": [
+      "arbetar med strategi, analys, planering eller verksamhetsutveckling",
+      "vill att organisationen tänker längre än nästa budgetår",
+      "behöver underlag för beslut när framtiden är osäker"
+    ],
+    "nytta": [
+      "Organisationen får scenarier om en strategiskt viktig fråga, framtagna i kursens projekt.",
+      "Medarbetaren kan leda framsynsarbete internt, utan extern konsult.",
+      "Metoderna går att använda direkt i verksamhetsplanering, budgetarbete och översiktsplanering."
+    ],
+    "nyckelord": [
+      "foresight",
+      "futures",
+      "futures literacy",
+      "omvärldsanalys",
+      "omvärldsbevakning",
+      "horizon scanning",
+      "trender",
+      "drivkrafter",
+      "scenarioplanering",
+      "backcasting",
+      "three horizons",
+      "design fiction",
+      "spekulativ design",
+      "strategi"
+    ]
+  },
+  {
+    "titel": "Klarspråk och webbskrivande med AI",
+    "undertitel": "Skriv så att mottagaren förstår, snabbare och med kvalitet",
+    "slug": "klarsprak-med-ai",
+    "status": "oppen",
+    "sammanfattning": "Skriv begripliga texter för webb, e-tjänster och sociala medier, och använd AI som stöd i hela skrivprocessen. Kursen utgår från de texter du skriver i jobbet.",
+    "amnen": [
+      "Skrivande och klarspråk",
+      "AI",
+      "Kommunikation"
+    ],
+    "malgrupper": [
+      "Offentlig sektor",
+      "Idéburen sektor",
+      "Företag"
+    ],
+    "format": "Distans",
+    "omfattning": {
+      "hp": 3,
+      "timmar": 80,
+      "upplagg": "4 webbinarier à 2,5 h + skrivuppgifter"
+    },
+    "niva": "Grundnivå",
+    "sprak": "Svenska",
+    "pris": 13900,
+    "natverk": "Klarspråk och skrivande",
+    "omgang": {
+      "start": "2027-02-04T00:00:00.000Z",
+      "sista_anmalan": "2027-01-15T00:00:00.000Z",
+      "traffar": [
+        "2027-02-04T00:00:00.000Z",
+        "2027-02-18T00:00:00.000Z",
+        "2027-03-04T00:00:00.000Z",
+        "2027-03-18T00:00:00.000Z"
+      ],
+      "tid": "torsdagar 9.00–11.30",
+      "plats": "Campus Flemingsberg",
+      "platser": 30
+    },
+    "kvall": {
+      "tid": "torsdagar 17.30–20.00"
+    },
+    "tidsatgang": "Ungefär 5 timmar i veckan under sju veckor, varav 2,5 timmar på webbinarium varannan vecka.",
+    "franvaro": "4 förmiddagar, totalt 10 timmar. Skrivuppgifterna görs på texter från det ordinarie arbetet.",
+    "efter_kursen": [
+      "Skriva texter som mottagaren förstår och kan agera på, i klarspråk.",
+      "Strukturera webbsidor och e-tjänster så att läsaren hittar rätt direkt.",
+      "Använda AI för att förenkla, korta och anpassa texter, och granska resultatet kritiskt.",
+      "Ge och ta emot respons på text, och sprida klarspråk i din organisation."
+    ],
+    "passar": [
+      "skriver för webb, e-tjänster, brev eller sociala medier i jobbet",
+      "vill att dina texter ska ge färre frågor och missförstånd",
+      "vill använda AI i skrivandet på ett säkert och genomtänkt sätt"
+    ],
+    "nytta": [
+      "Begripligare texter ger färre frågor till kundtjänst och handläggare.",
+      "Medarbetaren kan skriva snabbare med AI, utan att tumma på kvalitet och korrekthet.",
+      "Organisationen uppfyller språklagens krav på vårdat, enkelt och begripligt språk."
+    ],
+    "nyckelord": [
+      "klarspråk",
+      "språklagen",
+      "förvaltningslagen",
+      "webbskrivande",
+      "UX writing",
+      "mikrotext",
+      "e-tjänster",
+      "skrivregler",
+      "ChatGPT",
+      "Copilot",
+      "lättläst",
+      "sociala medier",
+      "respons"
+    ]
+  },
+  {
+    "titel": "Leda med AI",
+    "undertitel": "För chefer som ska ta organisationen från försök till ansvarsfull användning",
+    "slug": "leda-med-ai",
+    "status": "oppen",
+    "sammanfattning": "En kurs för chefer och ledare som behöver fatta beslut om AI i verksamheten. Du lär dig bedöma var AI gör nytta, leda förändringen med medarbetarna och ta ansvar för risker och regler. Under kursen tar du fram en plan för ett AI-initiativ i din egen organisation.",
+    "amnen": [
+      "AI",
+      "Innovation och verksamhetsutveckling"
+    ],
+    "malgrupper": [
+      "Offentlig sektor",
+      "Idéburen sektor",
+      "Företag"
+    ],
+    "format": "Hybrid",
+    "omfattning": {
+      "hp": 3,
+      "timmar": 80,
+      "upplagg": "4 halvdagar + eget AI-initiativ"
+    },
+    "niva": "Grundnivå",
+    "sprak": "Svenska",
+    "pris": 16900,
+    "natverk": "AI och ledarskap",
+    "omgang": {
+      "start": "2027-02-10T00:00:00.000Z",
+      "sista_anmalan": "2027-01-22T00:00:00.000Z",
+      "traffar": [
+        "2027-02-10T00:00:00.000Z",
+        "2027-03-03T00:00:00.000Z",
+        "2027-03-17T00:00:00.000Z",
+        "2027-03-31T00:00:00.000Z"
+      ],
+      "tid": "onsdagar 9.00–12.00",
+      "plats": "Campus Flemingsberg",
+      "platser": 24
+    },
+    "kvall": {
+      "tid": "onsdagar 17.30–20.30"
+    },
+    "tidsatgang": "Fyra halvdagar under sju veckor, och ungefär 5 timmar i veckan med ditt eget AI-initiativ mellan träffarna.",
+    "franvaro": "4 halvdagar, totalt 12 timmar. Arbetet mellan träffarna görs på en verklig fråga i den egna verksamheten.",
+    "efter_kursen": [
+      "Bedöma var AI kan göra nytta i er verksamhet, och var det inte är värt det.",
+      "Prioritera och planera ett AI-initiativ, från försök till ordinarie drift.",
+      "Leda förändringen så att medarbetarna blir delaktiga och vågar använda AI.",
+      "Ta ansvar för risker, informationssäkerhet och kraven i AI-förordningen.",
+      "Ställa rätt frågor till leverantörer, IT och jurister innan ni bestämmer er."
+    ],
+    "passar": [
+      "är chef, projektledare eller ingår i en ledningsgrupp",
+      "får frågor om AI från medarbetare, ledning eller politiker och vill kunna svara",
+      "vill komma vidare från spridda försök till en gemensam riktning"
+    ],
+    "nytta": [
+      "Organisationen får en plan för ett prioriterat AI-initiativ, framtagen under kursen.",
+      "Bättre beslut om AI-investeringar, med nytta, kostnader och risker på bordet.",
+      "Stöd för kravet i AI-förordningen att personalen ska ha tillräcklig AI-kunnighet."
+    ],
+    "nyckelord": [
+      "AI för chefer",
+      "ledarskap",
+      "ledningsgrupp",
+      "generativ AI",
+      "AI-strategi",
+      "förändringsledning",
+      "AI-förordningen",
+      "AI Act",
+      "AI-kunnighet",
+      "riskbedömning",
+      "upphandling",
+      "verksamhetsutveckling",
+      "digitalisering",
+      "Copilot"
+    ]
+  },
+  {
+    "titel": "Poddproducent",
+    "undertitel": "Från idé till publicerad serie",
+    "slug": "poddproducent",
+    "status": "oppen",
+    "sammanfattning": "Planera, spela in, redigera och publicera en podd som når fram. Ni producerar ett eget pilotavsnitt och lär er de juridiska krav som gäller för en organisation, till exempel tillgänglighet, upphovsrätt och GDPR.",
+    "amnen": [
+      "Podd och ljud",
+      "Kommunikation"
+    ],
+    "malgrupper": [
+      "Offentlig sektor",
+      "Idéburen sektor",
+      "Företag"
+    ],
+    "format": "Hybrid",
+    "omfattning": {
+      "hp": 3,
+      "timmar": 80,
+      "upplagg": "4 halvdagar + eget pilotavsnitt"
+    },
+    "niva": "Grundnivå",
+    "sprak": "Svenska",
+    "pris": 12900,
+    "natverk": "Podd och ljudberättande",
+    "omgang": {
+      "start": "2027-01-22T00:00:00.000Z",
+      "sista_anmalan": "2026-12-11T00:00:00.000Z",
+      "traffar": [
+        "2027-01-22T00:00:00.000Z",
+        "2027-02-05T00:00:00.000Z",
+        "2027-02-19T00:00:00.000Z",
+        "2027-03-05T00:00:00.000Z"
+      ],
+      "tid": "fredagar 9.00–12.00",
+      "plats": "Campus Flemingsberg, ljudstudion",
+      "platser": 12
+    },
+    "kvall": {
+      "tid": "tisdagar 17.30–20.30",
+      "traffar": [
+        "2027-01-26T00:00:00.000Z",
+        "2027-02-09T00:00:00.000Z",
+        "2027-02-16T00:00:00.000Z",
+        "2027-03-02T00:00:00.000Z"
+      ]
+    },
+    "tidsatgang": "Fyra halvdagar under sex veckor, varav två i vår studio, och ungefär 5 timmar i veckan med ditt pilotavsnitt.",
+    "franvaro": "4 förmiddagar. Pilotavsnittet kan handla om den egna verksamheten och publiceras efter kursen.",
+    "efter_kursen": [
+      "Utveckla ett poddformat med tydligt syfte och tydlig målgrupp.",
+      "Spela in och intervjua med bra ljud, i studio och på plats.",
+      "Redigera, publicera och följa upp en serie.",
+      "Följa kraven på tillgänglighet, upphovsrätt och GDPR."
+    ],
+    "passar": [
+      "ska starta eller ta över en podd i din organisation",
+      "vill kunna producera själv i stället för att köpa allt av en byrå",
+      "arbetar med kommunikation och vill nå ut på ett nytt sätt"
+    ],
+    "nytta": [
+      "Ett färdigt pilotavsnitt som organisationen kan publicera.",
+      "Organisationen kan producera podd i egen regi, vilket sänker kostnaden per avsnitt.",
+      "Medarbetaren känner till lagkraven, till exempel att ljud ska kunna tas del av som text."
+    ],
+    "nyckelord": [
+      "podcast",
+      "ljudberättande",
+      "intervjuteknik",
+      "redigering",
+      "Reaper",
+      "Audacity",
+      "transkribering",
+      "webbtillgänglighet",
+      "DOS-lagen",
+      "ljudproduktion"
+    ]
+  },
+  {
+    "titel": "Strategisk framsyn för ledningsgrupper",
+    "undertitel": "Två dagar för att fatta bättre beslut när framtiden är osäker",
+    "slug": "framsyn-for-ledningsgrupper",
+    "status": "oppen",
+    "sammanfattning": "Ett intensivt program för chefer och ledningsgrupper. Ni arbetar med scenarier för en strategisk fråga från er egen verksamhet och tar med er metoder för att göra framsyn till en del av styrningen.",
+    "amnen": [
+      "Framsyn",
+      "Innovation och verksamhetsutveckling"
+    ],
+    "malgrupper": [
+      "Offentlig sektor",
+      "Idéburen sektor",
+      "Företag"
+    ],
+    "format": "På campus",
+    "omfattning": {
+      "timmar": 20,
+      "upplagg": "2 heldagar + förberedelse"
+    },
+    "niva": "För chefer och ledningsgrupper",
+    "sprak": "Svenska",
+    "pris": 12900,
+    "natverk": "Framsyn och omvärldsanalys",
+    "omgang": {
+      "start": "2027-03-11T00:00:00.000Z",
+      "sista_anmalan": "2027-02-12T00:00:00.000Z",
+      "traffar": [
+        "2027-03-11T00:00:00.000Z",
+        "2027-03-25T00:00:00.000Z"
+      ],
+      "tid": "torsdagar 9.00–16.00",
+      "plats": "Campus Flemingsberg",
+      "platser": 20
+    },
+    "kvall": {
+      "tid": "torsdagar 17.00–20.30",
+      "traffar": [
+        "2027-03-11T00:00:00.000Z",
+        "2027-03-18T00:00:00.000Z",
+        "2027-04-01T00:00:00.000Z",
+        "2027-04-08T00:00:00.000Z"
+      ]
+    },
+    "tidsatgang": "Två heldagar med två veckor emellan, och ungefär två timmars förberedelse före varje dag.",
+    "franvaro": "2 heldagar. Arbetet görs på en strategisk fråga från den egna verksamheten.",
+    "efter_kursen": [
+      "Formulera de strategiska frågor där framtiden är som mest osäker för er.",
+      "Ta fram scenarier och använda dem för att pröva strategier och beslut.",
+      "Leda samtal i ledningsgruppen om flera möjliga framtider.",
+      "Knyta framsyn till verksamhetsplanering, budget och riskarbete."
+    ],
+    "passar": [
+      "är chef eller ingår i en ledningsgrupp",
+      "behöver fatta beslut som påverkar verksamheten långt fram i tiden",
+      "vill få med framsyn i styrningen, inte bara i enstaka projekt"
+    ],
+    "nytta": [
+      "Ledningen får scenarier för en verklig strategisk fråga, framtagna under kursen.",
+      "Bättre beredskap för förändringar inom teknik, klimat, demografi och säkerhetsläge.",
+      "Gå gärna två eller fler från samma ledningsgrupp, så att arbetet får fäste."
+    ],
+    "nyckelord": [
+      "strategisk framsyn",
+      "foresight",
+      "ledningsgrupp",
+      "chefer",
+      "scenarier",
+      "scenarioplanering",
+      "omvärldsanalys",
+      "beredskap",
+      "riskanalys",
+      "verksamhetsplanering",
+      "styrning",
+      "strategi"
+    ]
+  },
+  {
+    "titel": "Tjänstedesign i praktiken",
+    "undertitel": "Utveckla verksamheten tillsammans med dem den finns till för",
+    "slug": "tjanstedesign",
+    "status": "oppen",
+    "sammanfattning": "Lär dig tjänstedesignens metoder och verktyg, som intervjuer, kundresor, service blueprints, samskapande och prototyper. Ni tillämpar dem på en verklig utmaning i er egen organisation.",
+    "amnen": [
+      "Tjänstedesign",
+      "Innovation och verksamhetsutveckling"
+    ],
+    "malgrupper": [
+      "Offentlig sektor",
+      "Idéburen sektor",
+      "Företag"
+    ],
+    "format": "Hybrid",
+    "omfattning": {
+      "hp": 7.5,
+      "timmar": 200,
+      "upplagg": "6 heldagar under en termin + projekt"
+    },
+    "niva": "Grundnivå",
+    "sprak": "Svenska",
+    "pris": 34900,
+    "natverk": "Tjänstedesign och innovation",
+    "omgang": {
+      "start": "2027-01-26T00:00:00.000Z",
+      "sista_anmalan": "2026-12-11T00:00:00.000Z",
+      "traffar": [
+        "2027-01-26T00:00:00.000Z",
+        "2027-02-16T00:00:00.000Z",
+        "2027-03-09T00:00:00.000Z",
+        "2027-04-13T00:00:00.000Z",
+        "2027-05-04T00:00:00.000Z",
+        "2027-05-25T00:00:00.000Z"
+      ],
+      "tid": "tisdagar 9.00–16.00",
+      "plats": "Campus Flemingsberg",
+      "platser": 24
+    },
+    "kvall": {
+      "tid": "tisdagar 17.30–20.30",
+      "traffar": [
+        "2027-01-26T00:00:00.000Z",
+        "2027-02-02T00:00:00.000Z",
+        "2027-02-16T00:00:00.000Z",
+        "2027-03-02T00:00:00.000Z",
+        "2027-03-09T00:00:00.000Z",
+        "2027-03-23T00:00:00.000Z",
+        "2027-04-06T00:00:00.000Z",
+        "2027-04-13T00:00:00.000Z",
+        "2027-04-27T00:00:00.000Z",
+        "2027-05-04T00:00:00.000Z",
+        "2027-05-18T00:00:00.000Z",
+        "2027-05-25T00:00:00.000Z"
+      ]
+    },
+    "tidsatgang": "Sex heldagar under vårterminen, och ungefär 6 timmar i veckan med projektet mellan träffarna.",
+    "franvaro": "6 heldagar. Projektarbetet görs på en verklig utmaning i den egna verksamheten.",
+    "efter_kursen": [
+      "Intervjua och observera invånare, kunder eller medlemmar och förstå vad de behöver.",
+      "Kartlägga tjänster med kundresor och service blueprints.",
+      "Leda workshoppar där ni tar fram lösningar tillsammans med användarna.",
+      "Testa idéer med prototyper innan ni investerar i dem, och förankra resultatet i organisationen."
+    ],
+    "passar": [
+      "arbetar med verksamhetsutveckling, förbättringsarbete eller projektledning",
+      "vill utgå från dem som verksamheten finns till för",
+      "har en konkret utmaning i din verksamhet som du vill ta dig an"
+    ],
+    "nytta": [
+      "Ett verkligt utvecklingsprojekt i er verksamhet drivs framåt under kursen, med handledning.",
+      "Medarbetaren kan leda tjänstedesignprojekt internt.",
+      "Låt gärna två eller fler från samma organisation gå tillsammans, så att arbetet får fäste."
+    ],
+    "nyckelord": [
+      "service design",
+      "design thinking",
+      "kundresa",
+      "user journey",
+      "service blueprint",
+      "co-design",
+      "samskapande",
+      "användarcentrering",
+      "prototyper",
+      "effektmål",
+      "double diamond",
+      "medborgardialog"
+    ]
+  },
+  {
+    "titel": "Webbanalys och datadriven förbättring",
+    "undertitel": "Förstå hur er webb används och gör den bättre",
+    "slug": "webbanalys",
+    "status": "oppen",
+    "sammanfattning": "Lär dig mäta, analysera och förbättra webbplatser och e-tjänster med webbanalys, användartester och A/B-tester, på ett sätt som håller för GDPR och reglerna om kakor.",
+    "amnen": [
+      "Data och analys",
+      "UX och interaktionsdesign"
+    ],
+    "malgrupper": [
+      "Offentlig sektor",
+      "Idéburen sektor",
+      "Företag"
+    ],
+    "format": "Hybrid",
+    "omfattning": {
+      "hp": 3,
+      "timmar": 80,
+      "upplagg": "4 halvdagar + analysprojekt"
+    },
+    "niva": "Grundnivå",
+    "sprak": "Svenska",
+    "pris": 14900,
+    "natverk": "Data och webbanalys",
+    "omgang": {
+      "start": "2027-02-08T00:00:00.000Z",
+      "sista_anmalan": "2027-01-15T00:00:00.000Z",
+      "traffar": [
+        "2027-02-08T00:00:00.000Z",
+        "2027-02-22T00:00:00.000Z",
+        "2027-03-08T00:00:00.000Z",
+        "2027-03-22T00:00:00.000Z"
+      ],
+      "tid": "måndagar 13.00–16.30",
+      "plats": "Campus Flemingsberg",
+      "platser": 20
+    },
+    "kvall": {
+      "tid": "måndagar 17.00–20.30"
+    },
+    "tidsatgang": "Ungefär 6 timmar i veckan under sju veckor, inklusive en halvdagsträff varannan vecka.",
+    "franvaro": "4 eftermiddagar. Analysprojektet görs på organisationens egen webbplats eller e-tjänst.",
+    "efter_kursen": [
+      "Sätta mål och mått för en webbplats eller e-tjänst som säger något om verksamhetens nytta.",
+      "Analysera besöksdata och hitta var användarna fastnar.",
+      "Kombinera siffror med användartester och intervjuer för att förstå varför.",
+      "Välja verktyg och arbetssätt för analys som följer GDPR och reglerna om kakor."
+    ],
+    "passar": [
+      "arbetar som webbredaktör, kommunikatör, UX-designer eller produktägare",
+      "har tillgång till statistik men vill få ut mer av den",
+      "vill kunna visa vad webben och e-tjänsterna ger verksamheten"
+    ],
+    "nytta": [
+      "Organisationen får en analys av en egen webbplats eller e-tjänst med förslag på förbättringar.",
+      "Beslut om webben kan fattas på underlag i stället för på magkänsla.",
+      "Lägre risk. Medarbetaren kan välja analysverktyg som följer GDPR och reglerna om kakor."
+    ],
+    "nyckelord": [
+      "webbanalys",
+      "Matomo",
+      "Google Analytics",
+      "Plausible",
+      "KPI",
+      "konvertering",
+      "A/B-test",
+      "användartest",
+      "kakor",
+      "cookies",
+      "GDPR",
+      "IMY",
+      "dashboard",
+      "datadriven"
+    ]
+  }
+]

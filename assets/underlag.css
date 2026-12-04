@@ -1,0 +1,29 @@
+/* Underlag till chefen – skrivs ut som en A4-sida (PDF). Alltid ljust tema. */
+@page { size: A4; margin: 0; }
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: #2c2f34; }
+body.underlag { font-family: var(--font-body); font-size: 9.5pt; line-height: 1.4; width: 210mm; min-height: 296mm; padding: 0 16mm 10mm; display: flex; flex-direction: column; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.u-band { background: #ffd618; margin: 0 -16mm; padding: 11mm 16mm 6mm; }
+.u-kicker { text-transform: uppercase; letter-spacing: .06em; font-size: 8pt; font-weight: 700; margin: 0 0 3mm; }
+.u-band h1 { font-family: var(--font-display); font-weight: 400; font-size: 27pt; line-height: 1.05; margin: 0; }
+.u-sub { font-family: var(--font-display); font-style: italic; font-size: 13pt; margin: 2mm 0 0; }
+.u-from { font-size: 8pt; text-transform: uppercase; letter-spacing: .06em; margin: 4mm 0 0; }
+.u-intro { font-size: 11pt; margin: 6mm 0 4mm; max-width: 150mm; }
+.u-grid { display: grid; grid-template-columns: 1fr 62mm; gap: 8mm; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 13pt; margin: 3.5mm 0 1.2mm; }
+.u-grid > div > h2:first-child { margin-top: 0; }
+ul { margin: 0; padding-left: 4.5mm; }
+li { margin-bottom: .8mm; }
+li::marker { color: #546b7e; }
+.u-facts { background: #2c2f34; color: #fff; padding: 5mm; align-self: start; }
+.u-facts dl { margin: 0; }
+.u-facts dt { text-transform: uppercase; letter-spacing: .06em; font-size: 7pt; color: #c9d2da; margin-top: 3mm; }
+.u-facts dt:first-child { margin-top: 0; }
+.u-facts dd { margin: .5mm 0 0; padding-bottom: 2.5mm; border-bottom: 1px solid rgba(255,255,255,.18); }
+.u-facts strong { color: #ffd618; font-size: 12pt; }
+.u-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: auto; padding-top: 3mm; border-top: 2px solid #ffd618; }
+.u-foot p { margin: 0; }
+.u-grid { margin-bottom: 5mm; }
+.u-url { font-weight: 700; word-break: break-all; color: inherit; }
+@media screen { body.underlag { margin: 0 auto; box-shadow: 0 0 0 1px #ddd; } }

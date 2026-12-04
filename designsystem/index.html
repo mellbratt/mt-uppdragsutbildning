@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Designsystem – Kompetens mitt i karriären</title>
+<meta name="description" content="Färger, typografi och komponenter för kurskatalogen, baserade på sh.se.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="../assets/fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/tokens.css?v=251168bb">
+<link rel="stylesheet" href="../assets/style.css?v=9566a8af">
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script>window.spara=function(p){var g=function(){var gc=window.goatcounter;if(gc&&gc.count)gc.count({path:p,title:p,event:true})};if(window.goatcounter&&window.goatcounter.count)g();else window.addEventListener('load',g)}</script>
+<script data-goatcounter="https://uppdragsutbildning.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="visually-hidden" href="#main">Gå till innehåll</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <span class="brand-name">Kompetens mitt i karriären</span>
+      <span class="brand-sub">Medieteknik · Södertörns högskola</span>
+    </a>
+    <div class="header-nav">
+      <nav class="utility" aria-label="Genvägar">
+        <a href="https://www.sh.se">Södertörns högskola</a>
+        <a href="https://www.sh.se/om-oss/samverkan/samverka-for-fortbildning-och-kompetensutveckling">Uppdragsutbildning på SH</a>
+      </nav>
+      <nav class="mainnav" aria-label="Huvudmeny">
+        <a href="../">Kurser</a><a href="../#ingar">Det här ingår</a><a href="../#om">Så fungerar det</a><a href="mailto:anders.mellbratt@sh.se">Kontakt</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Du är här">
+  <ol class="wrap">
+    <li><a href="../">Kurskatalog</a></li>
+    <li><span aria-current="page">Designsystem</span></li>
+  </ol>
+</nav>
+<main id="main">
+
+<section class="band"><div class="wrap"><div>
+  <h1>Designsystem</h1>
+  <p class="lead">Färger, typografi och komponenter för kurskatalogen. Systemet bygger på Södertörns högskolas webbplats. Tokens finns i <code>assets/tokens.css</code> och dokumentationen i <code>docs/designsystem.md</code>.</p>
+</div></div></section>
+<div class="wrap ds">
+  <section>
+    <h2>Färger</h2>
+    <p class="muted">Värdena kommer från sh.se:s stilmall. Komponenterna använder bara de semantiska tokens, så att mörkt läge fungerar.</p>
+    <div class="swatches">
+      
+<div class="swatch"><div class="swatch__chip" style="background:var(--sh-sun-yellow)"></div>
+<div class="swatch__meta"><strong>Sun yellow</strong><br><code>--sh-sun-yellow</code><br><code>#ffd618</code><br>Huvudaccent, knappar, band</div></div>
+      
+<div class="swatch"><div class="swatch__chip" style="background:var(--sh-kournikova)"></div>
+<div class="swatch__meta"><strong>Kournikova</strong><br><code>--sh-kournikova</code><br><code>#ffe468</code><br>Filterrutor i bandet</div></div>
+      
+<div class="swatch"><div class="swatch__chip" style="background:var(--sh-yellow-pale)"></div>
+<div class="swatch__meta"><strong>Ljus gul</strong><br><code>--sh-yellow-pale</code><br><code>#fff5c5</code><br>Status, hover på rad</div></div>
+      
+<div class="swatch"><div class="swatch__chip" style="background:var(--sh-cloudy-blue)"></div>
+<div class="swatch__meta"><strong>Cloudy blue</strong><br><code>--sh-cloudy-blue</code><br><code>#c5e1de</code><br>Listrubrik, sekundärknapp</div></div>
+      
+<div class="swatch"><div class="swatch__chip" style="background:var(--sh-light-blue-grey)"></div>
+<div class="swatch__meta"><strong>Light blue grey</strong><br><code>--sh-light-blue-grey</code><br><code>#added8</code><br>Reserv</div></div>
+      
+<div class="swatch"><div class="swatch__chip" style="background:var(--sh-dark-blue-grey)"></div>
+<div class="swatch__meta"><strong>Dark blue grey</strong><br><code>--sh-dark-blue-grey</code><br><code>#546b7e</code><br>Dämpad text (5,5:1)</div></div>
+      
+<div class="swatch"><div class="swatch__chip" style="background:var(--sh-black)"></div>
+<div class="swatch__meta"><strong>Black</strong><br><code>--sh-black</code><br><code>#2c2f34</code><br>Text, faktaruta, sidfot</div></div>
+      
+<div class="swatch"><div class="swatch__chip" style="background:var(--sh-hot-cinnamon)"></div>
+<div class="swatch__meta"><strong>Hot cinnamon</strong><br><code>--sh-hot-cinnamon</code><br><code>#e75918</code><br>Sparsamt, inte för brödtext</div></div>
+      
+<div class="swatch"><div class="swatch__chip" style="background:var(--sh-focus)"></div>
+<div class="swatch__meta"><strong>Focus</strong><br><code>--sh-focus</code><br><code>#257cc3</code><br>Fokusram</div></div>
+    </div>
+  </section>
+  <section class="ds-type">
+    <h2>Typografi</h2>
+    <p class="muted">Rubriker sätts i Bodoni Moda, ett fritt alternativ till SH:s Bodoni. Brödtext och gränssnitt sätts i Roboto. Båda typsnitten ligger på egen server.</p>
+    <p class="display" style="font-size:var(--fs-3xl);line-height:1.05">Vad vill du lära dig?</p>
+    <p class="display" style="font-size:var(--fs-2xl)">Framsyn och scenarier</p>
+    <p class="display" style="font-size:var(--fs-xl)">Lärandemål</p>
+    <p style="font-size:var(--fs-lg)">Ingress, 18 px. Kort sammanfattning av vad kursen ger.</p>
+    <p>Brödtext, 16 px Roboto. Organisationer behöver kunna hantera snabba förändringar.</p>
+    <p class="caps" style="font-size:var(--fs-sm);font-weight:900">Huvudmeny · versaler 13 px</p>
+  </section>
+  <section>
+    <h2>Knappar</h2>
+    <p class="muted">Knapparna är kantiga och skrivs med versaler i fet stil. Standardhöjden är 55 px, som på sh.se. Text på gul bakgrund är alltid mörk, aldrig vit.</p>
+    <div class="ds-stack">
+      <a class="btn btn--yellow" href="#">Boka plats</a>
+      <a class="btn btn--blue" href="#">Anpassa</a>
+      <a class="btn btn--dark btn--sm" href="#">Så fungerar uppdragsutbildning</a>
+      <button class="btn btn--yellow-border" type="button" style="min-width:96px">Sök</button>
+    </div>
+  </section>
+  <section>
+    <h2>Sökband med filter</h2>
+    <p class="muted">Bandet är gult. Varje filter är en ruta med etikett och valt värde, och klick öppnar en lista med kryssrutor. Det följer sh.se:s "Alla program och kurser".</p>
+    <div class="band" style="padding:var(--space-4)">
+      <div class="filterbar">
+        <div class="filter-box"><button class="filter-box__button" type="button" aria-expanded="false"><span class="filter-box__label">Ämne</span><span class="filter-box__value">Alla <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></button></div>
+        <div class="filter-box filter-box--active"><button class="filter-box__button" type="button" aria-expanded="true"><span class="filter-box__label">Målgrupp</span><span class="filter-box__value">Offentlig sektor <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></button></div>
+        <div class="filter-box"><button class="filter-box__button" type="button" aria-expanded="false"><span class="filter-box__label">Format</span><span class="filter-box__value">Alla <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></button></div>
+      </div>
+      <div class="filter-box__panel ds-demo-panel" style="max-width:280px;margin-top:var(--space-2)">
+        <label><input type="checkbox" checked> Offentlig sektor</label>
+        <label><input type="checkbox"> Idéburen sektor</label>
+        <label><input type="checkbox"> Företag</label>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Träfflista</h2>
+    <p class="muted">Listan har ett blått rubrikband med kolumnnamn i versaler. Raderna är minst 55 px höga, med fetstilt och understruket kursnamn och kolumner avdelade med linjer. På mobil staplas kolumnerna och får egna etiketter.</p>
+    <div class="list">
+      <div class="list__head"><span>Uppdragsutbildningar</span><span>Omfattning</span><span>Format</span><span>Start</span></div>
+      <ul class="rows">
+<li class="row" data-slug="ai-for-kommunikatorer">
+  <div class="row__name">
+    <a href="../kurser/ai-for-kommunikatorer/" data-kurslank>AI för kommunikatörer</a>
+    <span class="row__sub">Generativ AI i det dagliga kommunikationsarbetet, med omdöme</span>
+  </div>
+  <div class="row__cell"><span class="row__label">Omfattning</span>3 hp<small>5 webbinarier à 2,5 h + uppgifter</small></div>
+  <div class="row__cell"><span class="row__label">Format</span>Alla format<small>Dagtid eller Kvällstid</small></div>
+  <div class="row__cell"><span class="row__label">Start</span>19 jan. 2027<small>Sista anmälan 11 dec.</small></div>
+</li>
+<li class="row" data-slug="ai-for-ux">
+  <div class="row__name">
+    <a href="../kurser/ai-for-ux/" data-kurslank>AI för UX</a>
+    <span class="row__sub">Generativ AI i designprocessen och design av AI-tjänster</span>
+  </div>
+  <div class="row__cell"><span class="row__label">Omfattning</span>3 hp<small>5 halvdagar + tillämpningsuppgift</small></div>
+  <div class="row__cell"><span class="row__label">Format</span>Alla format<small>Dagtid eller Kvällstid</small></div>
+  <div class="row__cell"><span class="row__label">Start</span>21 jan. 2027<small>Sista anmälan 11 dec.</small></div>
+</li></ul>
+    </div>
+  </section>
+  <section>
+    <h2>Faktaruta och etiketter</h2>
+    <p class="muted">Faktarutan är mörk med vit Bodoni-rubrik och gul knapp, som kursrutan på sh.se. Etiketterna är små och ljusblå. Statusen visas på ljus gul bakgrund.</p>
+    <div class="ds-stack" style="align-items:flex-start">
+      <aside class="factbox" style="position:static;max-width:340px">
+        <h2>Snabbfakta</h2>
+        <dl><div><dt>Omfattning</dt><dd>3 hp · 4 heldagar</dd></div><div><dt>Målgrupp</dt><dd><span class="taglist"><span class="tag">Offentlig sektor</span><span class="tag">Företag</span></span></dd></div></dl>
+        <a class="btn btn--yellow btn--block" href="#">Boka plats</a>
+      </aside>
+      <div class="ds-stack"><span class="taglist"><span class="tag">AI</span><span class="tag">Kommunikation</span><span class="tag">Framsyn</span></span><span class="status">Start 19 januari 2027</span><button class="active-chip" type="button">Distans <span aria-hidden="true">×</span></button></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h2>Kompetens mitt i karriären</h2>
+      <p>Uppdragsutbildningar från Medieteknik vid Södertörns högskola, Alfred Nobels allé 7, Flemingsberg.</p>
+    </div>
+    <div>
+      <p>Frågor om kurserna och bokning:</p>
+      <p><a href="mailto:anders.mellbratt@sh.se" data-goatcounter-click="kontakt-mejl">anders.mellbratt@sh.se</a></p>
+      <p class="small">Vi räknar besök och klick för att förstå vilka kurser som efterfrågas. Det sker anonymt, utan kakor och utan personuppgifter.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
